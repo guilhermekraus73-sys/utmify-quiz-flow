@@ -81,13 +81,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Recarga diamantes Free Fire de forma segura y rápida. Obtén bonificaciones exclusivas y promociones especiales.",
+          "Recarga diamantes Free Fire de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
       },
       { name: "author", content: "Garena" },
       { property: "og:title", content: "Centro oficial de Recargas Free Fire" },
       {
         property: "og:description",
-        content: "Recarga diamantes Free Fire de forma segura y rápida con bonificaciones exclusivas.",
+        content: "Recarga diamantes Free Fire de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
