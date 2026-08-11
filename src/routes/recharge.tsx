@@ -20,16 +20,16 @@ import paymentPse from "@/assets/payment-pse.png";
 export const Route = createFileRoute("/recharge")({
   head: () => ({
     meta: [
-      { title: "Recarga de Diamantes Free Fire | Hasta 70% OFF" },
+      { title: "Recarga de Diamantes Free Fire | Centro oficial de Recargas Free Fire" },
       {
         name: "description",
         content:
-          "Elige tu paquete de Diamantes Free Fire con hasta 70% de descuento y 20% de bonificación. Pago 100% seguro.",
+          "Elige tu paquete de Diamantes Free Fire en el centro oficial. Recarga segura con bonificaciones, descuentos y múltiples métodos de pago.",
       },
-      { property: "og:title", content: "Recarga de Diamantes Free Fire | Hasta 70% OFF" },
+      { property: "og:title", content: "Recarga de Diamantes Free Fire | Centro oficial de Recargas Free Fire" },
       {
         property: "og:description",
-        content: "Paquetes de Diamantes con descuento exclusivo y múltiples métodos de pago.",
+        content: "Elige tu paquete de Diamantes Free Fire en el centro oficial. Recarga segura con bonificaciones, descuentos y múltiples métodos de pago.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
