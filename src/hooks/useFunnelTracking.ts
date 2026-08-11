@@ -10,9 +10,9 @@ const getSessionId = (): string => {
 };
 
 interface TrackOptions {
-  productId?: string | null;
-  source?: string | null;
-  metadata?: Record<string, unknown>;
+  productId?: string | null | undefined;
+  source?: string | null | undefined;
+  metadata?: Record<string, unknown> | undefined;
 }
 
 export const trackFunnel = async (step: string, options: TrackOptions = {}): Promise<void> => {
