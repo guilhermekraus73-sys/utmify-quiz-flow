@@ -123,6 +123,21 @@ document.head.appendChild(a);`,
         "data-utmify-prevent-xcod-sck": "",
         "data-utmify-prevent-subids": "",
       },
+      // UTMify TikTok pixels
+      {
+        children: `(function(){
+var ids = ["6a0622e377f037082725db0f","6a6bd4f5b9b8fc887e72d81a"];
+ids.forEach(function(id){
+  window.tikTokPixelId = id;
+  var s = document.createElement("script");
+  s.src = "https://cdn.utmify.com.br/scripts/pixel/pixel-tiktok.js";
+  s.async = true;
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+});
+})();`,
+      },
+
     ],
   }),
   shellComponent: RootShell,
