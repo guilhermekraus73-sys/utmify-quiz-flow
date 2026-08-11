@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as RechargeRouteImport } from './routes/recharge'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const QuizRoute = QuizRouteImport.update({
   path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RechargeRoute = RechargeRouteImport.update({
+  id: '/recharge',
+  path: '/recharge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/id-player': typeof IdPlayerRoute
   '/quiz': typeof QuizRoute
+  '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/id-player': typeof IdPlayerRoute
   '/quiz': typeof QuizRoute
+  '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/id-player': typeof IdPlayerRoute
   '/quiz': typeof QuizRoute
+  '/recharge': typeof RechargeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/id-player' | '/quiz'
+  fullPaths: '/' | '/id-player' | '/quiz' | '/recharge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/id-player' | '/quiz'
-  id: '__root__' | '/' | '/id-player' | '/quiz'
+  to: '/' | '/id-player' | '/quiz' | '/recharge'
+  id: '__root__' | '/' | '/id-player' | '/quiz' | '/recharge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   IdPlayerRoute: typeof IdPlayerRoute
   QuizRoute: typeof QuizRoute
+  RechargeRoute: typeof RechargeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recharge': {
+      id: '/recharge'
+      path: '/recharge'
+      fullPath: '/recharge'
+      preLoaderRoute: typeof RechargeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   IdPlayerRoute: IdPlayerRoute,
   QuizRoute: QuizRoute,
+  RechargeRoute: RechargeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
