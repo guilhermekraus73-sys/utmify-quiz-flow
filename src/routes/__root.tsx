@@ -77,17 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Centro oficial de Recargas Free Fire" },
+      { title: "Central de recarga Free Fire" },
       {
         name: "description",
         content:
-          "Recarga diamantes Free Fire de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
+          "Central de recarga Free Fire: recarga diamantes de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
       },
       { name: "author", content: "Garena" },
-      { property: "og:title", content: "Centro oficial de Recargas Free Fire" },
+      { property: "og:title", content: "Central de recarga Free Fire" },
       {
         property: "og:description",
-        content: "Recarga diamantes Free Fire de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
+        content: "Central de recarga Free Fire: recarga diamantes de forma segura y rápida. Obtén bonificaciones exclusivas, descuentos especiales y múltiples métodos de pago.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -19,16 +19,16 @@ import q10Airdrop from "@/assets/quiz/q10-airdrop.jpg";
 export const Route = createFileRoute("/quiz")({
   head: () => ({
     meta: [
-      { title: "Encuesta Free Fire | Centro oficial de Recargas Free Fire" },
+      { title: "Encuesta Free Fire | Central de recarga Free Fire" },
       {
         name: "description",
         content:
-          "Responde la encuesta de Free Fire, desbloquea recompensas y recarga diamantes de forma segura con bonificaciones exclusivas.",
+          "Responde la encuesta de Free Fire en la central de recarga y desbloquea recompensas para recargar diamantes con seguridad.",
       },
-      { property: "og:title", content: "Encuesta Free Fire | Centro oficial de Recargas Free Fire" },
+      { property: "og:title", content: "Encuesta Free Fire | Central de recarga Free Fire" },
       {
         property: "og:description",
-        content: "Responde la encuesta de Free Fire, desbloquea recompensas y recarga diamantes de forma segura con bonificaciones exclusivas.",
+        content: "Responde la encuesta de Free Fire en la central de recarga y desbloquea recompensas para recargar diamantes con seguridad.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
