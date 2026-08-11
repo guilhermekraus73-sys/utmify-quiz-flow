@@ -13,16 +13,16 @@ import freefireBanner from "@/assets/freefire-banner.png";
 export const Route = createFileRoute("/id-player")({
   head: () => ({
     meta: [
-      { title: "Ingresa tu ID de jugador | Centro oficial de Recargas Free Fire" },
+      { title: "Ingresa tu ID de jugador | Central de recarga Free Fire" },
       {
         name: "description",
         content:
-          "Introduce tu ID de jugador de Free Fire para validar tu cuenta y recargar diamantes con seguridad en el centro oficial.",
+          "Ingresa tu ID de jugador en la central de recarga Free Fire para validar tu cuenta y recargar diamantes con seguridad.",
       },
-      { property: "og:title", content: "Ingresa tu ID de jugador | Centro oficial de Recargas Free Fire" },
+      { property: "og:title", content: "Ingresa tu ID de jugador | Central de recarga Free Fire" },
       {
         property: "og:description",
-        content: "Introduce tu ID de jugador de Free Fire para validar tu cuenta y recargar diamantes con seguridad en el centro oficial.",
+        content: "Ingresa tu ID de jugador en la central de recarga Free Fire para validar tu cuenta y recargar diamantes con seguridad.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
