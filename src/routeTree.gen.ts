@@ -14,6 +14,7 @@ import { Route as Game2RouteImport } from './routes/game2'
 import { Route as Game3RouteImport } from './routes/game3'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as Quiz2RouteImport } from './routes/quiz2'
+import { Route as Quiz3RouteImport } from './routes/quiz3'
 import { Route as RechargeRouteImport } from './routes/recharge'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const Quiz2Route = Quiz2RouteImport.update({
   path: '/quiz2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Quiz3Route = Quiz3RouteImport.update({
+  id: '/quiz3',
+  path: '/quiz3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RechargeRoute = RechargeRouteImport.update({
   id: '/recharge',
   path: '/recharge',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/quiz2': typeof Quiz2Route
+  '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/quiz2': typeof Quiz2Route
+  '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,16 @@ export interface FileRoutesById {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/quiz2': typeof Quiz2Route
+  '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/game2' | '/game3' | '/id-player' | '/quiz2' | '/recharge'
+  fullPaths:
+    '/' | '/game2' | '/game3' | '/id-player' | '/quiz2' | '/quiz3' | '/recharge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/game2' | '/game3' | '/id-player' | '/quiz2' | '/recharge'
+  to:
+    '/' | '/game2' | '/game3' | '/id-player' | '/quiz2' | '/quiz3' | '/recharge'
   id:
     | '__root__'
     | '/'
@@ -84,6 +95,7 @@ export interface FileRouteTypes {
     | '/game3'
     | '/id-player'
     | '/quiz2'
+    | '/quiz3'
     | '/recharge'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +105,7 @@ export interface RootRouteChildren {
   Game3Route: typeof Game3Route
   IdPlayerRoute: typeof IdPlayerRoute
   Quiz2Route: typeof Quiz2Route
+  Quiz3Route: typeof Quiz3Route
   RechargeRoute: typeof RechargeRoute
 }
 
@@ -133,6 +146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Quiz2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz3': {
+      id: '/quiz3'
+      path: '/quiz3'
+      fullPath: '/quiz3'
+      preLoaderRoute: typeof Quiz3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/recharge': {
       id: '/recharge'
       path: '/recharge'
@@ -149,6 +169,7 @@ const rootRouteChildren: RootRouteChildren = {
   Game3Route: Game3Route,
   IdPlayerRoute: IdPlayerRoute,
   Quiz2Route: Quiz2Route,
+  Quiz3Route: Quiz3Route,
   RechargeRoute: RechargeRoute,
 }
 export const routeTree = rootRouteImport
