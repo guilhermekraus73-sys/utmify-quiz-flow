@@ -183,3 +183,100 @@
     font-size: 0.875rem;
   }
 }
+
+/* ---- Retro Hub (/game) neon theme ---- */
+@layer components {
+  .retro-page {
+    --retro-bg: hsl(265 60% 8%);
+    --retro-bg-2: hsl(258 65% 14%);
+    --retro-panel: hsl(262 45% 16% / 0.75);
+    --retro-border: hsl(190 90% 60% / 0.35);
+    --retro-cyan: hsl(186 100% 60%);
+    --retro-magenta: hsl(315 100% 62%);
+    --retro-yellow: hsl(48 100% 60%);
+    --retro-text: hsl(0 0% 100%);
+    --retro-muted: hsl(255 25% 78%);
+    background:
+      radial-gradient(900px 500px at 50% -10%, hsl(280 70% 28%) 0%, transparent 65%),
+      linear-gradient(180deg, var(--retro-bg) 0%, var(--retro-bg-2) 55%, var(--retro-bg) 100%);
+    color: var(--retro-text);
+    min-height: 100vh;
+  }
+
+  .retro-topbar {
+    background: linear-gradient(90deg, hsl(0 85% 45%), hsl(15 90% 48%));
+    color: hsl(0 0% 100%);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.55rem 1rem;
+  }
+
+  .retro-logo-top {
+    color: var(--retro-magenta);
+    letter-spacing: 0.35em;
+    font-weight: 800;
+    text-shadow: 0 0 18px hsl(315 100% 62% / 0.8);
+  }
+
+  .retro-logo-bottom {
+    color: var(--retro-cyan);
+    letter-spacing: 0.25em;
+    font-weight: 800;
+    text-shadow: 0 0 18px hsl(186 100% 60% / 0.8);
+  }
+
+  .retro-neon {
+    color: var(--retro-cyan);
+    text-shadow: 0 0 24px hsl(186 100% 60% / 0.75);
+  }
+
+  .retro-card {
+    background: var(--retro-panel);
+    border: 1px solid var(--retro-border);
+    border-radius: 1rem;
+    backdrop-filter: blur(6px);
+  }
+
+  .retro-muted {
+    color: var(--retro-muted);
+  }
+
+  .retro-cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 1rem 1.25rem;
+    border-radius: 0.9rem;
+    font-weight: 800;
+    color: hsl(265 60% 8%);
+    background: linear-gradient(90deg, var(--retro-yellow), hsl(35 100% 55%));
+    box-shadow: 0 0 30px hsl(48 100% 60% / 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .retro-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 42px hsl(48 100% 60% / 0.65);
+  }
+
+  .retro-chip {
+    border: 1px solid var(--retro-border);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--retro-muted);
+  }
+
+  .retro-marquee {
+    display: flex;
+    gap: 1rem;
+    width: max-content;
+    animation: retro-scroll 32s linear infinite;
+  }
+
+  @keyframes retro-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
