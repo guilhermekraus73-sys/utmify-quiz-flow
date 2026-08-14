@@ -126,7 +126,7 @@ document.head.appendChild(a);`,
       // UTMify TikTok pixels
       {
         children: `(function(){
-var ids = ["6a0622e377f037082725db0f","6a6bd4f5b9b8fc887e72d81a"];
+var ids = ["6a0622e377f037082725db0f","6a6bd4f5b9b8fc887e72d81a","6a7f8782c6cc02cf7846797d"];
 ids.forEach(function(id){
   window.tikTokPixelId = id;
   var s = document.createElement("script");
