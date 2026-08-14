@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GameRouteImport } from './routes/game'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as RechargeRouteImport } from './routes/recharge'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GameRoute = GameRouteImport.update({
+  id: '/game',
+  path: '/game',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IdPlayerRoute = IdPlayerRouteImport.update({
@@ -31,30 +37,34 @@ const RechargeRoute = RechargeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/game': typeof GameRoute
   '/id-player': typeof IdPlayerRoute
   '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/game': typeof GameRoute
   '/id-player': typeof IdPlayerRoute
   '/recharge': typeof RechargeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/game': typeof GameRoute
   '/id-player': typeof IdPlayerRoute
   '/recharge': typeof RechargeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/id-player' | '/recharge'
+  fullPaths: '/' | '/game' | '/id-player' | '/recharge'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/id-player' | '/recharge'
-  id: '__root__' | '/' | '/id-player' | '/recharge'
+  to: '/' | '/game' | '/id-player' | '/recharge'
+  id: '__root__' | '/' | '/game' | '/id-player' | '/recharge'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GameRoute: typeof GameRoute
   IdPlayerRoute: typeof IdPlayerRoute
   RechargeRoute: typeof RechargeRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/game': {
+      id: '/game'
+      path: '/game'
+      fullPath: '/game'
+      preLoaderRoute: typeof GameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/id-player': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GameRoute: GameRoute,
   IdPlayerRoute: IdPlayerRoute,
   RechargeRoute: RechargeRoute,
 }
