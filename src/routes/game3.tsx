@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 const CHECKOUT_BASE = "https://nutdrs-wa.myshopify.com/cart/59773741760593:1?channel=buy_button";
 
-export const Route = createFileRoute("/game")({
+export const Route = createFileRoute("/game3")({
   head: () => ({
     meta: [
       { title: "MegaRetro Hub — Más de 300.000 juegos retro en un solo lugar" },
