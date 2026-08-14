@@ -16,7 +16,7 @@ import q8Vehicles from "@/assets/quiz/q8-vehicles.jpg";
 import q9Skins from "@/assets/quiz/q9-skins.jpg";
 import q10Airdrop from "@/assets/quiz/q10-airdrop.jpg";
 
-export const Route = createFileRoute("/quiz3")({
+export const Route = createFileRoute("/game3")({
   head: () => ({
     meta: [
       { title: "Central de Recarga" },
