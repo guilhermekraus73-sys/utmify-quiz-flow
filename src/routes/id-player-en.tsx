@@ -65,7 +65,7 @@ function IdPlayer() {
 
       <main className="flex-1 max-w-lg mx-auto w-full p-4">
         <div className="rounded-xl overflow-hidden mb-6">
-          <img src={membershipsBanner} alt="Free Fire Memberships" className="w-full h-auto" />
+          <img src={membershipsBanner.url} alt="Free Fire Memberships" className="w-full h-auto" />
         </div>
 
         <section className="mb-6">
