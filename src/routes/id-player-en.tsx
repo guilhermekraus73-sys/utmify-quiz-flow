@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
 
-import membershipsBanner from "@/assets/memberships-banner.jpg";
+import membershipsBanner from "@/assets/memberships-banner.png.asset.json";
 import garenaLogo from "@/assets/garena-logo.png";
 import freefireIcon from "@/assets/freefire-character.png";
 import diamondIcon from "@/assets/diamond-icon.png";
