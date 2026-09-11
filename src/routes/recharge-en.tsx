@@ -219,9 +219,8 @@ function Recharge() {
           </div>
 
           <p className="text-xs text-muted-foreground mb-3">
-            Tus créditos se acreditarán a tu cuenta de juego tan pronto como recibamos la confirmación del
-            pago. [Para FF] Además de los diamantes de bonificación, también recibirás una bonificación del 20%
-            en los artículos del juego.
+            Your credits will be added to your game account as soon as we receive payment confirmation. In
+            addition to the bonus Diamonds, you will also receive a 20% bonus on in-game items.
           </p>
 
           <p className="text-xs text-primary font-medium">
@@ -293,7 +292,7 @@ function Recharge() {
         )}
 
         <button onClick={handleContinue} className="go-to-checkout w-full py-3 rounded-xl font-semibold btn-primary-gradient">
-          Continuar
+          Continue
         </button>
       </main>
 

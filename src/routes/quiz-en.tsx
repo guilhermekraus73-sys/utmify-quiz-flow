@@ -240,9 +240,9 @@ function Quiz() {
             </div>
 
             <p className="text-sm text-muted-foreground mb-6">
-              ¡Felicidades por haber acertado más del 70% de toda la encuesta! Esto demuestra que eres
-              realmente un súper jugador, por eso liberamos nuestros paquetes de Diamantes más vendidos con
-              70% de descuento. ¡Garantiza ahora más de 5000 Diamantes prácticamente gratis!
+              Congratulations on scoring over 70% on the quiz! You have proven that you are a true expert, so
+              we unlocked our best-selling Diamond packages at 70% off. Get more than 5,000 Diamonds for almost
+              nothing!
             </p>
 
             <button onClick={goToIdPlayer} className="w-full mb-3 py-3 rounded-xl font-semibold btn-primary-gradient">

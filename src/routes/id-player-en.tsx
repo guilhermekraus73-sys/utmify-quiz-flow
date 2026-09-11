@@ -107,13 +107,13 @@ function IdPlayer() {
           </div>
 
           <button onClick={handleValidate} className="w-full py-3 rounded-xl font-semibold btn-primary-gradient">
-            Iniciar
+            Continue
           </button>
         </section>
 
         <section className="info-box bg-primary/5 border-primary/20">
           <div className="flex gap-3">
-            <img src={diamondIcon} alt="Diamante" className="w-12 h-12" />
+            <img src={diamondIcon} alt="Diamond" className="w-12 h-12" />
             <div className="flex-1">
               <p className="text-sm text-foreground mb-1">
                 Sign in with your ID to view available recharges and redeem your bonus!
