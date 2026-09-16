@@ -88,18 +88,8 @@ function Recharge() {
     });
   }, []);
 
-  const handleContinue = () => {
-    if (!selectedPackage) {
-      alert("Please select a Diamond package.");
-      return;
-    }
-    if (!selectedPayment) {
-      alert("Please select a payment method.");
-      return;
-    }
-
-    const pkg = packages.find((p) => p.id === selectedPackage);
-    if (!pkg) return;
+  const buildCheckoutUrl = (pkg: Package): string => {
+    if (typeof window === "undefined") return pkg.paymentUrl;
 
     const searchParams = new URLSearchParams(window.location.search);
     const url = new URL(pkg.paymentUrl);
@@ -141,7 +131,31 @@ function Recharge() {
       url.searchParams.set("src", xcodValue);
     }
 
-    window.location.href = url.toString();
+    return url.toString();
+  };
+
+  const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!selectedPackage || !selectedPayment) {
+      e.preventDefault();
+      alert("Please select a Diamond package.");
+      return;
+    }
+
+    const pkg = packages.find((p) => p.id === selectedPackage);
+    if (!pkg) {
+      e.preventDefault();
+      return;
+    }
+
+    const ttq = (window as unknown as { ttq?: { track: (n: string, p?: unknown) => void } }).ttq;
+    ttq?.track("InitiateCheckout", {
+      content_id: String(pkg.id),
+      content_name: pkg.diamonds + " diamonds",
+      content_type: "product",
+      quantity: 1,
+      value: pkg.price,
+      currency: "USD",
+    });
   };
 
   const selectedPack = packages.find((p) => p.id === selectedPackage);
@@ -210,10 +224,10 @@ function Recharge() {
               >
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <img src={diamondIcon} alt="Diamond" className="w-5 h-5" />
-                  <span className="font-bold text-foreground">{pkg.diamonds.toLocaleString()}</span>
+                  <span className="font-bold text-foreground">{pkg.diamonds.toLocaleString("en-US")}</span>
                 </div>
                 <p className="font-semibold text-primary">US$ {pkg.price.toFixed(2)}</p>
-                <p className="text-xs text-bonus font-medium">+ Bonus {pkg.bonus.toLocaleString()}</p>
+                <p className="text-xs text-bonus font-medium">+ Bonus {pkg.bonus.toLocaleString("en-US")}</p>
               </button>
             ))}
           </div>
@@ -286,14 +300,18 @@ function Recharge() {
             <span className="font-bold text-primary text-lg">US$ {selectedPack.price.toFixed(2)}</span>
             <span className="text-foreground"> for </span>
             <span className="font-bold text-foreground">
-              {(selectedPack.diamonds + selectedPack.bonus).toLocaleString()} Diamonds
+              {(selectedPack.diamonds + selectedPack.bonus).toLocaleString("en-US")} Diamonds
             </span>
           </div>
         )}
 
-        <button onClick={handleContinue} className="go-to-checkout w-full py-3 rounded-xl font-semibold btn-primary-gradient">
+        <a
+          href={selectedPack ? buildCheckoutUrl(selectedPack) : "#"}
+          onClick={handleCheckoutClick}
+          className="go-to-checkout block text-center w-full py-3 rounded-xl font-semibold btn-primary-gradient"
+        >
           Continue
-        </button>
+        </a>
       </main>
 
       <footer className="bg-garena-dark py-6 px-4 mt-6">
