@@ -131,7 +131,31 @@ function Recharge() {
       url.searchParams.set("src", xcodValue);
     }
 
-    window.location.href = url.toString();
+    return url.toString();
+  };
+
+  const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!selectedPackage || !selectedPayment) {
+      e.preventDefault();
+      alert("Por favor, selecciona un paquete de Diamantes.");
+      return;
+    }
+
+    const pkg = packages.find((p) => p.id === selectedPackage);
+    if (!pkg) {
+      e.preventDefault();
+      return;
+    }
+
+    const ttq = (window as unknown as { ttq?: { track: (n: string, p?: unknown) => void } }).ttq;
+    ttq?.track("InitiateCheckout", {
+      content_id: String(pkg.id),
+      content_name: pkg.diamonds + " diamantes",
+      content_type: "product",
+      quantity: 1,
+      value: pkg.price,
+      currency: "USD",
+    });
   };
 
   const selectedPack = packages.find((p) => p.id === selectedPackage);
