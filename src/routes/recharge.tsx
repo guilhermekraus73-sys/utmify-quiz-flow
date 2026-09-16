@@ -88,18 +88,8 @@ function Recharge() {
     });
   }, []);
 
-  const handleContinue = () => {
-    if (!selectedPackage) {
-      alert("Por favor, selecciona un paquete de Diamantes.");
-      return;
-    }
-    if (!selectedPayment) {
-      alert("Por favor, selecciona un método de pago.");
-      return;
-    }
-
-    const pkg = packages.find((p) => p.id === selectedPackage);
-    if (!pkg) return;
+  const buildCheckoutUrl = (pkg: Package): string => {
+    if (typeof window === "undefined") return pkg.paymentUrl;
 
     const searchParams = new URLSearchParams(window.location.search);
     const url = new URL(pkg.paymentUrl);
