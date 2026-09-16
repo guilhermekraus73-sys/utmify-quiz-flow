@@ -224,10 +224,10 @@ function Recharge() {
               >
                 <div className="flex items-center justify-center gap-1 mb-1">
                   <img src={diamondIcon} alt="Diamante" className="w-5 h-5" />
-                  <span className="font-bold text-foreground">{pkg.diamonds.toLocaleString()}</span>
+                  <span className="font-bold text-foreground">{pkg.diamonds.toLocaleString("en-US")}</span>
                 </div>
                 <p className="font-semibold text-primary">US$ {pkg.price.toFixed(2)}</p>
-                <p className="text-xs text-bonus font-medium">+ Bonus {pkg.bonus.toLocaleString()}</p>
+                <p className="text-xs text-bonus font-medium">+ Bonus {pkg.bonus.toLocaleString("en-US")}</p>
               </button>
             ))}
           </div>
@@ -301,7 +301,7 @@ function Recharge() {
             <span className="font-bold text-primary text-lg">US$ {selectedPack.price.toFixed(2)}</span>
             <span className="text-foreground"> por </span>
             <span className="font-bold text-foreground">
-              {(selectedPack.diamonds + selectedPack.bonus).toLocaleString()} diamantes
+              {(selectedPack.diamonds + selectedPack.bonus).toLocaleString("en-US")} diamantes
             </span>
           </div>
         )}
