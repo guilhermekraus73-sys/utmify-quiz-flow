@@ -88,18 +88,8 @@ function Recharge() {
     });
   }, []);
 
-  const handleContinue = () => {
-    if (!selectedPackage) {
-      alert("Please select a Diamond package.");
-      return;
-    }
-    if (!selectedPayment) {
-      alert("Please select a payment method.");
-      return;
-    }
-
-    const pkg = packages.find((p) => p.id === selectedPackage);
-    if (!pkg) return;
+  const buildCheckoutUrl = (pkg: Package): string => {
+    if (typeof window === "undefined") return pkg.paymentUrl;
 
     const searchParams = new URLSearchParams(window.location.search);
     const url = new URL(pkg.paymentUrl);
