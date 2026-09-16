@@ -305,9 +305,13 @@ function Recharge() {
           </div>
         )}
 
-        <button onClick={handleContinue} className="go-to-checkout w-full py-3 rounded-xl font-semibold btn-primary-gradient">
+        <a
+          href={selectedPack ? buildCheckoutUrl(selectedPack) : "#"}
+          onClick={handleCheckoutClick}
+          className="go-to-checkout block text-center w-full py-3 rounded-xl font-semibold btn-primary-gradient"
+        >
           Continue
-        </button>
+        </a>
       </main>
 
       <footer className="bg-garena-dark py-6 px-4 mt-6">
