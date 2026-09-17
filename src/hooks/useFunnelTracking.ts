@@ -21,7 +21,12 @@ export const trackFunnel = async (step: string, options: TrackOptions = {}): Pro
   if (typeof window === "undefined") return;
 
   const sessionId = getSessionId();
-  const params = new URLSearchParams(window.location.search);
+  // Persist any UTMs present in the URL so later steps keep them.
+  const utms = captureUtms();
+  const params = {
+    get: (key: string): string | null =>
+      new URLSearchParams(window.location.search).get(key) || utms[key] || null,
+  };
 
   try {
     await fetch("https://wzalbseskuzaieeogomm.supabase.co/functions/v1/track-funnel", {
