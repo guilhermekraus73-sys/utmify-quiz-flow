@@ -79,6 +79,7 @@ function Recharge() {
   useUtmifyHotmartPixel();
 
   useEffect(() => {
+    captureUtms();
     const params = new URLSearchParams(window.location.search);
     void trackFunnel("recharge", {
       source: params.get("utm_source") || localStorage.getItem("utm_source"),
