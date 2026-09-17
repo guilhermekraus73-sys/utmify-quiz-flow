@@ -1,5 +1,7 @@
 // Funnel tracking for customer journey analytics
 
+import { captureUtms, withUtms } from "@/lib/utm";
+
 const getSessionId = (): string => {
   let sessionId = localStorage.getItem("funnel_session");
   if (!sessionId) {
@@ -43,6 +45,5 @@ export const track = (step: string, productId?: string | null, source?: string |
   void trackFunnel(step, { productId, source });
 };
 
-/** Preserves the current query string (UTMs) when navigating between funnel steps. */
-export const withSearch = (path: string): string =>
-  typeof window === "undefined" ? path : path + window.location.search;
+/** Preserves UTMs (URL + persisted storage) when navigating between funnel steps. */
+export const withSearch = (path: string): string => withUtms(path);
