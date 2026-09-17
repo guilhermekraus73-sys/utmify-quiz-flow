@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
 import { trackFunnel } from "@/hooks/useFunnelTracking";
+import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
 
 import membershipsBanner from "@/assets/memberships-banner.png.asset.json";
 import garenaLogo from "@/assets/garena-logo.png";
@@ -78,6 +79,7 @@ function Recharge() {
   useUtmifyHotmartPixel();
 
   useEffect(() => {
+    captureUtms();
     const params = new URLSearchParams(window.location.search);
     void trackFunnel("recharge", {
       source: params.get("utm_source") || localStorage.getItem("utm_source"),
@@ -88,51 +90,7 @@ function Recharge() {
     });
   }, []);
 
-  const buildCheckoutUrl = (pkg: Package): string => {
-    if (typeof window === "undefined") return pkg.paymentUrl;
-
-    const searchParams = new URLSearchParams(window.location.search);
-    const url = new URL(pkg.paymentUrl);
-    const utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "sck"];
-
-    utmKeys.forEach((key) => {
-      const value = searchParams.get(key);
-      if (value) url.searchParams.set(key, value);
-    });
-
-    // Busca xcod em várias fontes: URL params, localStorage (UTMify) ou cookie
-    let xcodValue: string | null = searchParams.get("xcod") || searchParams.get("src");
-
-    if (!xcodValue) {
-      try {
-        const utmifyData = localStorage.getItem("utmify_data");
-        if (utmifyData) {
-          const parsed = JSON.parse(utmifyData);
-          xcodValue = parsed.xcod || parsed.src || parsed.leadId || null;
-        }
-      } catch {
-        console.log("Could not read UTMify data from localStorage");
-      }
-    }
-
-    if (!xcodValue) {
-      const cookies = document.cookie.split(";");
-      for (const cookie of cookies) {
-        const [name, value] = cookie.trim().split("=");
-        if (name === "xcod" || name === "utmify_xcod") {
-          xcodValue = value ?? null;
-          break;
-        }
-      }
-    }
-
-    if (xcodValue) {
-      url.searchParams.set("xcod", xcodValue);
-      url.searchParams.set("src", xcodValue);
-    }
-
-    return url.toString();
-  };
+  const buildCheckoutUrl = (pkg: Package): string => appendUtmsToUrl(pkg.paymentUrl);
 
   const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!selectedPackage || !selectedPayment) {
