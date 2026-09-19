@@ -20,31 +20,14 @@ interface TrackOptions {
 export const trackFunnel = async (step: string, options: TrackOptions = {}): Promise<void> => {
   if (typeof window === "undefined") return;
 
-  const sessionId = getSessionId();
-  // Persist any UTMs present in the URL so later steps keep them.
-  const utms = captureUtms();
-  const params = {
-    get: (key: string): string | null =>
-      new URLSearchParams(window.location.search).get(key) || utms[key] || null,
-  };
-
-  try {
-    await fetch("https://wzalbseskuzaieeogomm.supabase.co/functions/v1/track-funnel", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: sessionId,
-        step,
-        page_url: window.location.href,
-        utm_source: options.source || params.get("utm_source") || null,
-        utm_medium: params.get("utm_medium") || null,
-        utm_campaign: params.get("utm_campaign") || null,
-      }),
-    });
-  } catch (error) {
-    console.error("[FUNNEL] Erro ao rastrear:", error);
-  }
+  // Keeps a stable session id and persists any UTMs present in the URL
+  // so later funnel steps (and the checkout link) keep them.
+  getSessionId();
+  captureUtms();
+  void step;
+  void options;
 };
+
 
 export const track = (step: string, productId?: string | null, source?: string | null): void => {
   void trackFunnel(step, { productId, source });
