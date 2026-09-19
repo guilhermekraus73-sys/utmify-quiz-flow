@@ -130,11 +130,15 @@ function Quiz() {
       },
     });
 
-    questions.forEach((q) => {
-      const img = new Image();
-      img.src = q.imageUrl;
-    });
   }, []);
+
+  // Preload only the next question's image, keeping the first load light.
+  useEffect(() => {
+    const next = questions[currentQuestion + 1];
+    if (!next) return;
+    const img = new Image();
+    img.src = next.imageUrl;
+  }, [currentQuestion]);
 
   const handleSelectOption = (index: number) => {
     if (!showFeedback) setSelectedOption(index);
@@ -305,7 +309,7 @@ function Quiz() {
         </div>
 
         <div className="w-full h-40 rounded-xl overflow-hidden mb-4 bg-muted">
-          <img src={q.imageUrl} alt="Question illustration" className="w-full h-full object-cover" />
+          <img src={q.imageUrl} alt="Question illustration" loading="eager" decoding="async" className="w-full h-full object-cover" />
         </div>
 
         <h2 className="text-lg font-semibold text-foreground mb-4">{q.question}</h2>
