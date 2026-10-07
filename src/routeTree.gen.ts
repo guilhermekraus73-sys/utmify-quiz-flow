@@ -19,6 +19,8 @@ import { Route as Quiz2RouteImport } from './routes/quiz2'
 import { Route as Quiz3RouteImport } from './routes/quiz3'
 import { Route as RechargeRouteImport } from './routes/recharge'
 import { Route as RechargeEnRouteImport } from './routes/recharge-en'
+import { Route as RoletaRouteImport } from './routes/roleta'
+import { Route as RoletaGirarRouteImport } from './routes/roleta-girar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,16 @@ const RechargeEnRoute = RechargeEnRouteImport.update({
   path: '/recharge-en',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoletaRoute = RoletaRouteImport.update({
+  id: '/roleta',
+  path: '/roleta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoletaGirarRoute = RoletaGirarRouteImport.update({
+  id: '/roleta-girar',
+  path: '/roleta-girar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +94,8 @@ export interface FileRoutesByFullPath {
   '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
   '/recharge-en': typeof RechargeEnRoute
+  '/roleta': typeof RoletaRoute
+  '/roleta-girar': typeof RoletaGirarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +108,8 @@ export interface FileRoutesByTo {
   '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
   '/recharge-en': typeof RechargeEnRoute
+  '/roleta': typeof RoletaRoute
+  '/roleta-girar': typeof RoletaGirarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +123,8 @@ export interface FileRoutesById {
   '/quiz3': typeof Quiz3Route
   '/recharge': typeof RechargeRoute
   '/recharge-en': typeof RechargeEnRoute
+  '/roleta': typeof RoletaRoute
+  '/roleta-girar': typeof RoletaGirarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +139,8 @@ export interface FileRouteTypes {
     | '/quiz3'
     | '/recharge'
     | '/recharge-en'
+    | '/roleta'
+    | '/roleta-girar'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +153,8 @@ export interface FileRouteTypes {
     | '/quiz3'
     | '/recharge'
     | '/recharge-en'
+    | '/roleta'
+    | '/roleta-girar'
   id:
     | '__root__'
     | '/'
@@ -145,6 +167,8 @@ export interface FileRouteTypes {
     | '/quiz3'
     | '/recharge'
     | '/recharge-en'
+    | '/roleta'
+    | '/roleta-girar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +182,8 @@ export interface RootRouteChildren {
   Quiz3Route: typeof Quiz3Route
   RechargeRoute: typeof RechargeRoute
   RechargeEnRoute: typeof RechargeEnRoute
+  RoletaRoute: typeof RoletaRoute
+  RoletaGirarRoute: typeof RoletaGirarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RechargeEnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roleta': {
+      id: '/roleta'
+      path: '/roleta'
+      fullPath: '/roleta'
+      preLoaderRoute: typeof RoletaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roleta-girar': {
+      id: '/roleta-girar'
+      path: '/roleta-girar'
+      fullPath: '/roleta-girar'
+      preLoaderRoute: typeof RoletaGirarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +286,8 @@ const rootRouteChildren: RootRouteChildren = {
   Quiz3Route: Quiz3Route,
   RechargeRoute: RechargeRoute,
   RechargeEnRoute: RechargeEnRoute,
+  RoletaRoute: RoletaRoute,
+  RoletaGirarRoute: RoletaGirarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
