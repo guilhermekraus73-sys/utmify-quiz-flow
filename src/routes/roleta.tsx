@@ -65,7 +65,7 @@ function RoletaIntro() {
           onClick={() => void navigate({ href: withSearch("/roleta-girar") })}
           className="w-full py-3 rounded-xl font-semibold text-center btn-primary-gradient"
         >
-          RECLAMAR MI DESCUENTO 🎁
+          RECLAMAR MI DESCUENTO
         </button>
 
         <p className="text-center text-xs text-muted-foreground mt-4">
