@@ -169,6 +169,16 @@ function RoletaGirar() {
         >
           {label}
         </button>
+
+        {discount && attempt < 2 && !busy && (
+          <button
+            type="button"
+            onClick={claim}
+            className="mt-3 text-sm underline text-muted-foreground hover:text-foreground"
+          >
+            Reclamar mi descuento ahora
+          </button>
+        )}
       </div>
 
       {confetti && (
