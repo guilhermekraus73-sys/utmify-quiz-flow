@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
+import freefireLogo from "@/assets/freefire-logo.png";
 import discAsset from "@/assets/roleta-disc.png.asset.json";
 import arrowAsset from "@/assets/roleta-arrow.png.asset.json";
 import "@/styles/roleta.css";
