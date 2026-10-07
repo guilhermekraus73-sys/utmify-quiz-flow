@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
+import freefireLogo from "@/assets/freefire-logo.png";
 import discAsset from "@/assets/roleta-disc.png.asset.json";
 import arrowAsset from "@/assets/roleta-arrow.png.asset.json";
 import "@/styles/roleta.css";
@@ -89,6 +90,9 @@ function RoletaGirar() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+      <div className="mb-6">
+        <img src={freefireLogo} alt="Free Fire" className="h-20 md:h-24" />
+      </div>
       <div className="w-full max-w-md bg-card rounded-2xl shadow-xl p-6 text-center animate-fade-in">
         <p className="text-xs font-bold tracking-widest text-primary text-center uppercase mb-1">
           Evento especial
