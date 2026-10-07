@@ -90,6 +90,9 @@ function RoletaGirar() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+      <div className="mb-6">
+        <img src={freefireLogo} alt="Free Fire" className="h-20 md:h-24" />
+      </div>
       <div className="w-full max-w-md bg-card rounded-2xl shadow-xl p-6 text-center animate-fade-in">
         <p className="text-xs font-bold tracking-widest text-primary text-center uppercase mb-1">
           Evento especial
