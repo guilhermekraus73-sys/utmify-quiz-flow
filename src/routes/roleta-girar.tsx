@@ -88,29 +88,45 @@ function RoletaGirar() {
   }
 
   return (
-    <section className="ff-roulette" aria-label="Ruleta">
-      <h1>
-        ¡GIRA Y DESCUBRE TU <span>DESCUENTO!</span>
-      </h1>
-      <p className="ff-attempts">{attemptsText}</p>
-      <div className="ff-wheel">
-        <img className="ff-arrow" src={arrowAsset.url} alt="" />
-        <img
-          className="ff-disc"
-          src={discAsset.url}
-          alt="Ruleta de descuentos"
-          style={{
-            transform: `rotate(${rotation}deg)`,
-            transition: `transform ${DURATION}ms cubic-bezier(.15,.7,.1,1)`,
-          }}
-        />
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md bg-card rounded-2xl shadow-xl p-6 text-center animate-fade-in">
+        <p className="text-xs font-bold tracking-widest text-primary text-center uppercase mb-1">
+          Evento especial
+        </p>
+        <h1 className="text-2xl font-bold text-primary text-center mb-2">¡Gira la Ruleta!</h1>
+        <p className="text-muted-foreground text-center text-sm mb-4">{attemptsText}</p>
+
+        <div className="ff-wheel mx-auto">
+          <img className="ff-arrow" src={arrowAsset.url} alt="" />
+          <img
+            className="ff-disc"
+            src={discAsset.url}
+            alt="Ruleta de descuentos"
+            style={{
+              transform: `rotate(${rotation}deg)`,
+              transition: `transform ${DURATION}ms cubic-bezier(.15,.7,.1,1)`,
+            }}
+          />
+        </div>
+
+        <p
+          className="text-lg font-bold text-primary min-h-[56px] flex items-center justify-center mt-4"
+          role="status"
+          aria-live="polite"
+        >
+          {busy ? "" : result}
+        </p>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={spin}
+          className="w-full py-3 rounded-xl font-semibold text-center btn-primary-gradient disabled:opacity-50 disabled:cursor-wait"
+        >
+          {label}
+        </button>
       </div>
-      <p className="ff-result" role="status" aria-live="polite">
-        {busy ? "" : result}
-      </p>
-      <button className="ff-button" type="button" disabled={busy} onClick={spin}>
-        {label}
-      </button>
+
       {confetti && (
         <div className="ff-confetti" aria-hidden="true">
           {Array.from({ length: 40 }, (_, i) => (
@@ -118,6 +134,6 @@ function RoletaGirar() {
           ))}
         </div>
       )}
-    </section>
+    </div>
   );
 }

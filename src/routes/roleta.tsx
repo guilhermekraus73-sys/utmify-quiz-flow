@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
-import garenaLogo from "@/assets/garena-logo.png";
+import freefireLogo from "@/assets/freefire-logo.png";
 import discAsset from "@/assets/roleta-disc.png.asset.json";
 import "@/styles/roleta.css";
 
@@ -27,26 +27,48 @@ function RoletaIntro() {
   }, []);
 
   return (
-    <section className="ff-roulette">
-      <img src={garenaLogo} alt="Garena" style={{ height: 32, marginBottom: 24 }} />
-      <h1>
-        ¡GANA HASTA <span>85% DE DESCUENTO</span> EN TU RECARGA!
-      </h1>
-      <p className="ff-attempts" style={{ maxWidth: 420, textAlign: "center" }}>
-        Promoción de aniversario por tiempo limitado. Tienes <b>2 giros gratis</b> en la ruleta
-        para descubrir tu descuento en diamantes.
-      </p>
-      <div className="ff-wheel" style={{ maxWidth: 300 }}>
-        <img className="ff-disc ff-disc-idle" src={discAsset.url} alt="Ruleta de descuentos" />
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+      <div className="mb-6">
+        <img src={freefireLogo} alt="Free Fire" className="h-20 md:h-24" />
       </div>
-      <ul className="ff-perks">
-        <li>✅ Recarga directa con tu ID de jugador</li>
-        <li>✅ Pago 100% seguro</li>
-        <li>✅ Diamantes acreditados al instante</li>
-      </ul>
-      <button className="ff-button" type="button" onClick={() => void navigate({ href: withSearch("/roleta-girar") })}>
-        GIRAR LA RULETA
-      </button>
-    </section>
+
+      <div className="w-full max-w-md bg-card rounded-2xl shadow-xl p-6 animate-fade-in">
+        <p className="text-xs font-bold tracking-widest text-primary text-center uppercase mb-1">
+          Evento especial
+        </p>
+        <h1 className="text-2xl font-bold text-primary text-center mb-2">¡Gira la Ruleta!</h1>
+        <p className="text-muted-foreground text-center text-sm mb-6">
+          Descubre qué descuento puedes ganar
+        </p>
+
+        <div className="info-box mb-4">
+          <h3 className="font-semibold text-primary flex items-center gap-2 mb-2">
+            🎉 ¡Hasta 85% de descuento!
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            Participa del evento especial de aniversario y descubre cuánto descuento ganas en
+            paquetes de Diamantes.
+          </p>
+        </div>
+
+        <div className="ff-wheel mx-auto" style={{ maxWidth: 260 }}>
+          <img className="ff-disc ff-disc-idle" src={discAsset.url} alt="Ruleta de descuentos" />
+        </div>
+        <p className="text-center text-sm font-semibold text-foreground mt-4 mb-6">
+          Tu premio te espera
+        </p>
+
+        <button
+          onClick={() => void navigate({ href: withSearch("/roleta-girar") })}
+          className="w-full py-3 rounded-xl font-semibold text-center btn-primary-gradient"
+        >
+          GIRAR AHORA
+        </button>
+
+        <p className="text-center text-xs text-muted-foreground mt-4">
+          Gira, descubre tu descuento y elige tu paquete de diamantes
+        </p>
+      </div>
+    </div>
   );
 }
