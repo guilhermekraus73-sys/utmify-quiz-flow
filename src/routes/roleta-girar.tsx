@@ -23,9 +23,17 @@ export const Route = createFileRoute("/roleta-girar")({
 
 // Segments clockwise from the top: 85,75,65,55,45,0 (60° each).
 const PERCENTAGES = [85, 75, 65, 55, 45, 0];
-const WIN_INDEX = 0; // second spin always lands on 85%
+const WIN_INDEX = 0; // first-time visitors win 85% on the second spin
 const LOSE_INDEX = 5;
 const DURATION = 5000;
+
+function readFlag(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
 
 function RoletaGirar() {
   const navigate = useNavigate();
@@ -39,18 +47,37 @@ function RoletaGirar() {
     void trackFunnel("roleta-girar");
   }, []);
 
+  const claim = () => {
+    if (busy || !discount) return;
+    try {
+      localStorage.setItem("roleta_discount", String(discount));
+    } catch {
+      /* ignore */
+    }
+    void navigate({ href: withSearch("/id-player") });
+  };
+
   const spin = () => {
     if (busy) return;
-    if (discount) {
-      try {
-        localStorage.setItem("roleta_discount", String(discount));
-      } catch {
-        /* ignore */
-      }
-      void navigate({ href: withSearch("/id-player") });
+    if (discount && attempt >= 2) {
+      claim();
       return;
     }
-    const target = attempt === 0 ? LOSE_INDEX : WIN_INDEX;
+    // First-time visitors: spin 1 loses, spin 2 wins 85%.
+    // Returning visitors: discounts vary every time, never fixed at 85%.
+    const returning = readFlag("roleta_played") === "1";
+    let target: number;
+    if (!returning) {
+      target = attempt === 0 ? LOSE_INDEX : WIN_INDEX;
+    } else if (attempt === 0) {
+      // occasionally the first spin already reveals a moderate discount
+      target = Math.random() < 0.3 ? (Math.random() < 0.5 ? 4 : 3) : LOSE_INDEX;
+    } else {
+      // random segment among 75/65/55/45, never repeating the last prize
+      const last = Number(readFlag("roleta_last_discount") || 0);
+      const pool = [1, 2, 3, 4].filter((i) => PERCENTAGES[i] !== last && PERCENTAGES[i] !== discount);
+      target = pool[Math.floor(Math.random() * pool.length)] ?? 2;
+    }
     const current = ((rotation % 360) + 360) % 360;
     const desired = (360 - target * 60) % 360;
     const next = rotation + 2160 + ((desired - current + 360) % 360);
@@ -60,10 +87,19 @@ function RoletaGirar() {
       setBusy(false);
       setAttempt((a) => a + 1);
       const won = PERCENTAGES[target] ?? 0;
-      if (won) {
+      const best = Math.max(won, discount);
+      if (won > discount) {
         setDiscount(won);
         setConfetti(true);
         setTimeout(() => setConfetti(false), 4500);
+      }
+      if (won) {
+        try {
+          localStorage.setItem("roleta_played", "1");
+          localStorage.setItem("roleta_last_discount", String(best));
+        } catch {
+          /* ignore */
+        }
       }
     }, DURATION + 200);
   };
@@ -78,10 +114,14 @@ function RoletaGirar() {
   if (busy) {
     label = "GIRANDO...";
     attemptsText = attempt === 0 ? attemptsText : <>Tienes <b>1 giro</b> disponible</>;
-  } else if (discount) {
+  } else if (discount && attempt >= 2) {
     attemptsText = <>Tus giros han terminado</>;
     result = `¡Felicidades! ¡Ganaste un ${discount}% de descuento!`;
     label = "RECLAMAR MI DESCUENTO";
+  } else if (discount && attempt === 1) {
+    attemptsText = <>Tienes <b>1 giro</b> disponible</>;
+    result = `¡Ganaste un ${discount}%! Gira otra vez y quizás ganes más`;
+    label = "GIRAR DE NUEVO";
   } else if (attempt === 1) {
     attemptsText = <>Tienes <b>1 giro</b> disponible</>;
     result = "¡Casi! Tienes otra oportunidad";
@@ -129,6 +169,16 @@ function RoletaGirar() {
         >
           {label}
         </button>
+
+        {discount && attempt < 2 && !busy && (
+          <button
+            type="button"
+            onClick={claim}
+            className="mt-3 text-sm underline text-muted-foreground hover:text-foreground"
+          >
+            Reclamar mi descuento ahora
+          </button>
+        )}
       </div>
 
       {confetti && (
