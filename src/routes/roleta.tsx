@@ -3,7 +3,6 @@ import { useEffect } from "react";
 
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
 import freefireLogo from "@/assets/freefire-logo.png";
-import discAsset from "@/assets/roleta-disc.png.asset.json";
 import "@/styles/roleta.css";
 
 export const Route = createFileRoute("/roleta")({
