@@ -23,9 +23,17 @@ export const Route = createFileRoute("/roleta-girar")({
 
 // Segments clockwise from the top: 85,75,65,55,45,0 (60° each).
 const PERCENTAGES = [85, 75, 65, 55, 45, 0];
-const WIN_INDEX = 0; // second spin always lands on 85%
+const WIN_INDEX = 0; // first-time visitors win 85% on the second spin
 const LOSE_INDEX = 5;
 const DURATION = 5000;
+
+function readFlag(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
 
 function RoletaGirar() {
   const navigate = useNavigate();
