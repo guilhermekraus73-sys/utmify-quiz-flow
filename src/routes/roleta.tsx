@@ -3,7 +3,6 @@ import { useEffect } from "react";
 
 import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
 import freefireLogo from "@/assets/freefire-logo.png";
-import discAsset from "@/assets/roleta-disc.png.asset.json";
 import "@/styles/roleta.css";
 
 export const Route = createFileRoute("/roleta")({
@@ -43,26 +42,30 @@ function RoletaIntro() {
 
         <div className="info-box mb-4">
           <h3 className="font-semibold text-primary flex items-center gap-2 mb-2">
-            🎉 ¡Hasta 85% de descuento!
+            🏆 Premio Increíble
           </h3>
           <p className="text-sm text-muted-foreground">
-            Participa del evento especial de aniversario y descubre cuánto descuento ganas en
-            paquetes de Diamantes.
+            Gira la ruleta y gana hasta <b className="text-primary">85% OFF</b> en paquetes de
+            Diamantes.
           </p>
         </div>
 
-        <div className="ff-wheel mx-auto" style={{ maxWidth: 260 }}>
-          <img className="ff-disc ff-disc-idle" src={discAsset.url} alt="Ruleta de descuentos" />
+        <div className="info-box mb-6">
+          <h3 className="font-semibold text-foreground flex items-center gap-2 mb-2">
+            📋 Cómo funciona
+          </h3>
+          <ul className="text-sm text-muted-foreground list-disc list-inside space-y-1">
+            <li>Tienes 2 giros gratis disponibles</li>
+            <li>El segundo giro siempre gana un descuento</li>
+            <li>Usa tu descuento al elegir tu paquete</li>
+          </ul>
         </div>
-        <p className="text-center text-sm font-semibold text-foreground mt-4 mb-6">
-          Tu premio te espera
-        </p>
 
         <button
           onClick={() => void navigate({ href: withSearch("/roleta-girar") })}
           className="w-full py-3 rounded-xl font-semibold text-center btn-primary-gradient"
         >
-          GIRAR AHORA
+          RECLAMAR MI DESCUENTO
         </button>
 
         <p className="text-center text-xs text-muted-foreground mt-4">
