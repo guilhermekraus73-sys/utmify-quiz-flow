@@ -56,7 +56,7 @@ function RoletaIntro() {
           </h3>
           <ul className="text-sm text-muted-foreground list-disc list-inside space-y-1">
             <li>Tienes 2 giros gratis disponibles</li>
-            <li>El segundo giro siempre gana un descuento</li>
+            <li>Cada giro puede revelar un premio sorpresa</li>
             <li>Usa tu descuento al elegir tu paquete</li>
           </ul>
         </div>
