@@ -79,7 +79,7 @@ function RoletaGirar() {
     attemptsText = attempt === 0 ? attemptsText : <>Tienes <b>1 giro</b> disponible</>;
   } else if (discount) {
     attemptsText = <>Tus giros han terminado</>;
-    result = `🎉 ¡Felicidades! ¡Ganaste un ${discount}% de descuento!`;
+    result = `¡Felicidades! ¡Ganaste un ${discount}% de descuento!`;
     label = "RECLAMAR MI DESCUENTO";
   } else if (attempt === 1) {
     attemptsText = <>Tienes <b>1 giro</b> disponible</>;
