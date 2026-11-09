@@ -47,12 +47,12 @@ type Package = {
 };
 
 const packages: Package[] = [
-  { id: 1, diamonds: 5600, price: 9.0, bonus: 1120, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831049552:1?channel=buy_button" },
-  { id: 2, diamonds: 11200, price: 15.9, bonus: 2240, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831082320:1?channel=buy_button" },
-  { id: 3, diamonds: 22400, price: 19.0, bonus: 4480, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831115088:1?channel=buy_button" },
-  { id: 4, diamonds: 29500, price: 25.0, bonus: 5900, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831147856:1?channel=buy_button" },
-  { id: 5, diamonds: 39200, price: 29.9, bonus: 7840, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831180624:1?channel=buy_button" },
-  { id: 6, diamonds: 56000, price: 35.0, bonus: 11200, paymentUrl: "https://1ievzb-tk.myshopify.com/cart/53605831213392:1?channel=buy_button" },
+  { id: 1, diamonds: 5600, price: 9.0, bonus: 1120, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223175777:1?channel=buy_button" },
+  { id: 2, diamonds: 11200, price: 15.9, bonus: 2240, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223208545:1?channel=buy_button" },
+  { id: 3, diamonds: 22400, price: 19.9, bonus: 4480, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223241313:1?channel=buy_button" },
+  { id: 4, diamonds: 29500, price: 25.0, bonus: 5900, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223274081:1?channel=buy_button" },
+  { id: 5, diamonds: 39200, price: 29.9, bonus: 7840, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223306849:1?channel=buy_button" },
+  { id: 6, diamonds: 56000, price: 35.0, bonus: 11200, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223339617:1?channel=buy_button" },
 ];
 
 type PaymentMethod = {
