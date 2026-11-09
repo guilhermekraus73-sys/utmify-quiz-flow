@@ -126,7 +126,7 @@ document.head.appendChild(a);`,
       // UTMify TikTok pixels
       {
         children: `(function(){
-var ids = ["6a0622e377f037082725db0f","6a6bd4f5b9b8fc887e72d81a","6a7f8782c6cc02cf7846797d","6a8437e1e62902b57266f22f"];
+var ids = ["6a0622e377f037082725db0f","6a6bd4f5b9b8fc887e72d81a","6a7f8782c6cc02cf7846797d","6a8437e1e62902b57266f22f","6ac00ee5dffe50be16245e3c","6ac057551e09b97c39c67eec"];
 ids.forEach(function(id){
   window.tikTokPixelId = id;
   var s = document.createElement("script");
