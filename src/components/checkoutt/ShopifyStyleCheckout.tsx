@@ -19,6 +19,8 @@ import diamondBonus from "@/assets/diamond-bonus.png";
 import { track, trackFunnel } from "@/lib/gemtop-tracking";
 import { trackTikTokPurchase } from "@/lib/tiktok-tracking";
 import { rechargePackages, type RechargeKey } from "@/lib/recharge-packages";
+import { Button } from "@/components/ui/button";
+import { billingCountries as COUNTRIES, billingAddress, validateBilling, postalCodeRequired, regionRequired } from "@/lib/checkout-billing";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { stripeCheckoutPackage, type CheckoutCurrency } from "@/lib/stripe-checkout-packages";
 
@@ -28,21 +30,6 @@ const stripePromise = loadStripe(
   "pk_live_51USd0fEMALFSqtrSvveUnWRBhIPLfzAO0SkGsntOwIRZjBZO3xJ1EHfBrVf6oZeITfSybbS72YWqJBK5WuqFjRws00VafmEWmH",
 );
 
-const COUNTRIES: [string, string][] = [
-  ["US", "Estados Unidos"], ["MX", "México"], ["PR", "Puerto Rico"], ["CA", "Canadá"], ["ES", "España"],
-  ["CO", "Colombia"], ["AR", "Argentina"], ["CL", "Chile"], ["PE", "Perú"], ["EC", "Ecuador"],
-  ["GT", "Guatemala"], ["HN", "Honduras"], ["SV", "El Salvador"], ["DO", "República Dominicana"],
-  ["VE", "Venezuela"], ["BO", "Bolivia"], ["PY", "Paraguay"], ["UY", "Uruguay"], ["PA", "Panamá"],
-  ["CR", "Costa Rica"], ["NI", "Nicaragua"], ["BR", "Brasil"],
-];
-// Countries whose banks validate the postal code (AVS); elsewhere it is optional.
-const ZIP_REQUIRED = new Set(["US", "CA", "PR"]);
-// Latin American countries: banks do not check postal codes, so the field is hidden.
-const ZIP_HIDDEN = new Set(["MX","CO","AR","CL","PE","EC","GT","HN","SV","DO","VE","BO","PY","UY","PA","CR","NI","BR"]);
-// Countries where Shopify shows no state/province field.
-const STATE_HIDDEN = new Set(["BO", "PY", "DO", "CR", "SV", "HN", "NI", "PA", "UY"]);
-// Guatemala departments, same list and order as Shopify.
-const GT_REGIONS: string[] = ["Alta Verapaz", "Baja Verapaz", "Chimaltenango", "Chiquimula", "El Progreso", "Escuintla", "Guatemala", "Huehuetenango", "Izabal", "Jalapa", "Jutiapa", "Petén", "Quetzaltenango", "Quiché", "Retalhuleu", "Sacatepéquez", "San Marcos", "Santa Rosa", "Sololá", "Suchitepéquez", "Totonicapán", "Zacapa"];
 const TZ_COUNTRY: Record<string, string> = {
   "America/Guatemala": "GT", "America/La_Paz": "BO", "America/Costa_Rica": "CR", "America/Santo_Domingo": "DO",
   "America/Asuncion": "PY", "America/Mexico_City": "MX", "America/Monterrey": "MX", "America/Tijuana": "MX", "America/Cancun": "MX",
@@ -51,10 +38,6 @@ const TZ_COUNTRY: Record<string, string> = {
   "America/Panama": "PA", "America/Caracas": "VE", "America/Montevideo": "UY", "America/Santiago": "CL",
   "America/Argentina/Buenos_Aires": "AR", "America/Puerto_Rico": "PR", "Europe/Madrid": "ES", "America/Sao_Paulo": "BR",
 };
-const US_STATES: [string, string][] = [
-  ["AL","Alabama"],["AK","Alaska"],["AS","Samoa Americana"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["FM","Micronesia"],["FL","Florida"],["GA","Georgia"],["GU","Guam"],["HI","Hawái"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Luisiana"],["ME","Maine"],["MH","Islas Marshall"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Misisipi"],["MO","Misuri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","Nuevo Hampshire"],["NJ","Nueva Jersey"],["NM","Nuevo México"],["NY","Nueva York"],["NC","Carolina del Norte"],["ND","Dakota del Norte"],["MP","Islas Marianas del Norte"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregón"],["PW","Palaos"],["PA","Pensilvania"],["PR","Puerto Rico"],["RI","Rhode Island"],["SC","Carolina del Sur"],["SD","Dakota del Sur"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["DC","Washington D. C."],["WV","Virginia Occidental"],["WI","Wisconsin"],["WY","Wyoming"],["VI","Islas Vírgenes de EE. UU."],["AA","Fuerzas Armadas de las Américas"],["AE","Fuerzas Armadas de Europa"],["AP","Fuerzas Armadas del Pacífico"],
-];
-
 const isValidEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 const COOLDOWN_MS = 10_000;
 
@@ -187,12 +170,12 @@ function CheckoutForm({ pkg }: { pkg: Pkg }) {
       if (c) setCountry(c);
     } catch { /* keep default */ }
   }, []);
-  const zipHidden = ZIP_HIDDEN.has(country);
-  const zipRequired = ZIP_REQUIRED.has(country);
-  const stateHidden = STATE_HIDDEN.has(country);
+  const billingValues = { country, firstName, lastName, address1, address2, city, state, zip, phone };
+  const zipRequired = postalCodeRequired(country);
+  const stateRequired = regionRequired(country);
 
   const validate = () => {
-    const e: Record<string, string> = {};
+    const e: Record<string, string> = validateBilling(billingValues);
     if (!isValidEmail(email)) e.email = "Ingresa un correo electrónico válido";
     if (!holder.trim()) e.holder = "Ingresa el nombre del titular";
     setErrors(e);
@@ -209,7 +192,7 @@ function CheckoutForm({ pkg }: { pkg: Pkg }) {
     if (!card) return;
     setProcessing(true);
     setLastAttempt(Date.now());
-    const billing = { line1: null, line2: null, city: null, state: null, postal_code: zip.trim() || null, country };
+    const billing = billingAddress(billingValues);
     const fullName = `${firstName} ${lastName}`.trim() || holder;
     try {
       const { error, paymentMethod } = await stripe.createPaymentMethod({
@@ -297,10 +280,11 @@ function CheckoutForm({ pkg }: { pkg: Pkg }) {
         </div>
       </section>
 
-      {/* Optional postal code only */}
+      {/* Billing address */}
       <section className="space-y-3">
+        <h2 className="text-lg font-bold">Dirección de facturación</h2>
         <label htmlFor="billing-country" className="block text-sm font-medium">País de facturación</label>
-        <Select value={country} onValueChange={setCountry} disabled={processing} autoComplete="country">
+        <Select value={country} onValueChange={(value) => { setCountry(value); setState(""); setZip(""); setErrors({}); }} disabled={processing} autoComplete="country">
           <SelectTrigger id="billing-country" className={`${field} shadow-none`}>
             <SelectValue placeholder="Selecciona tu país" />
           </SelectTrigger>
@@ -317,15 +301,27 @@ function CheckoutForm({ pkg }: { pkg: Pkg }) {
             ))}
           </SelectContent>
         </Select>
-        <input placeholder="Código postal (opcional)" autoComplete="postal-code" value={zip} onChange={(e) => setZip(e.target.value)} className={field} />
+        {err("country")}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div><input aria-label="Nombre" placeholder="Nombre" autoComplete="billing given-name" value={firstName} onChange={(e) => setFirstName(e.target.value)} disabled={processing} className={cls("firstName")} />{err("firstName")}</div>
+          <div><input aria-label="Apellidos" placeholder="Apellidos" autoComplete="billing family-name" value={lastName} onChange={(e) => setLastName(e.target.value)} disabled={processing} className={cls("lastName")} />{err("lastName")}</div>
+        </div>
+        <div><input aria-label="Dirección" placeholder="Dirección" autoComplete="billing address-line1" value={address1} onChange={(e) => setAddress1(e.target.value)} disabled={processing} className={cls("address1")} />{err("address1")}</div>
+        <input aria-label="Apartamento, casa, etc. (opcional)" placeholder="Apartamento, casa, etc. (opcional)" autoComplete="billing address-line2" value={address2} onChange={(e) => setAddress2(e.target.value)} disabled={processing} className={field} />
+        <div><input aria-label="Ciudad" placeholder="Ciudad" autoComplete="billing address-level2" value={city} onChange={(e) => setCity(e.target.value)} disabled={processing} className={cls("city")} />{err("city")}</div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div><input aria-label="Estado o provincia" placeholder={`Estado o provincia${stateRequired ? "" : " (opcional)"}`} autoComplete="billing address-level1" value={state} onChange={(e) => setState(e.target.value)} disabled={processing} className={cls("state")} />{err("state")}</div>
+          <div><input aria-label="Código postal" placeholder={`Código postal${zipRequired ? "" : " (opcional)"}`} autoComplete="billing postal-code" value={zip} onChange={(e) => setZip(e.target.value)} disabled={processing} className={cls("zip")} />{err("zip")}</div>
+        </div>
+        <input type="tel" aria-label="Teléfono (opcional)" placeholder="Teléfono (opcional)" autoComplete="billing tel" value={phone} onChange={(e) => setPhone(e.target.value)} disabled={processing} className={field} />
       </section>
 
-      <button
+      <Button
         type="button" onClick={pay} disabled={processing || !stripe}
         className="h-14 w-full rounded-md bg-success text-base font-bold text-success-foreground transition hover:opacity-90 disabled:opacity-60"
       >
         {processing ? "Procesando..." : "Pagar ahora"}
-      </button>
+      </Button>
     </div>
   );
 }
