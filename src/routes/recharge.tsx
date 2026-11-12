@@ -47,7 +47,7 @@ type Package = {
 };
 
 const packages: Package[] = [
-  { id: 1, diamonds: 5600, price: 9.0, bonus: 1120, paymentUrl: "/checkoutt" },
+  { id: 1, diamonds: 5600, price: 9.9, bonus: 1120, paymentUrl: "/checkoutt" },
   { id: 2, diamonds: 11200, price: 15.9, bonus: 2240, paymentUrl: "/checkoutt15" },
   { id: 3, diamonds: 22400, price: 19.9, bonus: 4480, paymentUrl: "/checkoutt19" },
   { id: 4, diamonds: 29500, price: 25.0, bonus: 5900, paymentUrl: "/checkoutt25" },
