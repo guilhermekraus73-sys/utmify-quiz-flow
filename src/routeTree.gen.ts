@@ -10,10 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckouttRouteImport } from './routes/checkoutt'
+import { Route as Checkoutt15RouteImport } from './routes/checkoutt15'
+import { Route as Checkoutt19RouteImport } from './routes/checkoutt19'
+import { Route as Checkoutt25RouteImport } from './routes/checkoutt25'
+import { Route as Checkoutt29RouteImport } from './routes/checkoutt29'
+import { Route as Checkoutt35RouteImport } from './routes/checkoutt35'
 import { Route as Game2RouteImport } from './routes/game2'
 import { Route as Game3RouteImport } from './routes/game3'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as IdPlayerEnRouteImport } from './routes/id-player-en'
+import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as QuizEnRouteImport } from './routes/quiz-en'
 import { Route as Quiz2RouteImport } from './routes/quiz2'
 import { Route as Quiz3RouteImport } from './routes/quiz3'
@@ -21,10 +28,42 @@ import { Route as RechargeRouteImport } from './routes/recharge'
 import { Route as RechargeEnRouteImport } from './routes/recharge-en'
 import { Route as RoletaRouteImport } from './routes/roleta'
 import { Route as RoletaGirarRouteImport } from './routes/roleta-girar'
+import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
+import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckouttRoute = CheckouttRouteImport.update({
+  id: '/checkoutt',
+  path: '/checkoutt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Checkoutt15Route = Checkoutt15RouteImport.update({
+  id: '/checkoutt15',
+  path: '/checkoutt15',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Checkoutt19Route = Checkoutt19RouteImport.update({
+  id: '/checkoutt19',
+  path: '/checkoutt19',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Checkoutt25Route = Checkoutt25RouteImport.update({
+  id: '/checkoutt25',
+  path: '/checkoutt25',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Checkoutt29Route = Checkoutt29RouteImport.update({
+  id: '/checkoutt29',
+  path: '/checkoutt29',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Checkoutt35Route = Checkoutt35RouteImport.update({
+  id: '/checkoutt35',
+  path: '/checkoutt35',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Game2Route = Game2RouteImport.update({
@@ -45,6 +84,11 @@ const IdPlayerRoute = IdPlayerRouteImport.update({
 const IdPlayerEnRoute = IdPlayerEnRouteImport.update({
   id: '/id-player-en',
   path: '/id-player-en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObrigadoRoute = ObrigadoRouteImport.update({
+  id: '/obrigado',
+  path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuizEnRoute = QuizEnRouteImport.update({
@@ -82,13 +126,32 @@ const RoletaGirarRoute = RoletaGirarRouteImport.update({
   path: '/roleta-girar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicProcessCardPaymentRoute =
+  ApiPublicProcessCardPaymentRouteImport.update({
+    id: '/api/public/process-card-payment',
+    path: '/api/public/process-card-payment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicRegisterUtmifySaleRoute =
+  ApiPublicRegisterUtmifySaleRouteImport.update({
+    id: '/api/public/register-utmify-sale',
+    path: '/api/public/register-utmify-sale',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkoutt': typeof CheckouttRoute
+  '/checkoutt15': typeof Checkoutt15Route
+  '/checkoutt19': typeof Checkoutt19Route
+  '/checkoutt25': typeof Checkoutt25Route
+  '/checkoutt29': typeof Checkoutt29Route
+  '/checkoutt35': typeof Checkoutt35Route
   '/game2': typeof Game2Route
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/obrigado': typeof ObrigadoRoute
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
   '/quiz3': typeof Quiz3Route
@@ -96,13 +159,22 @@ export interface FileRoutesByFullPath {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
+  '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkoutt': typeof CheckouttRoute
+  '/checkoutt15': typeof Checkoutt15Route
+  '/checkoutt19': typeof Checkoutt19Route
+  '/checkoutt25': typeof Checkoutt25Route
+  '/checkoutt29': typeof Checkoutt29Route
+  '/checkoutt35': typeof Checkoutt35Route
   '/game2': typeof Game2Route
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/obrigado': typeof ObrigadoRoute
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
   '/quiz3': typeof Quiz3Route
@@ -110,14 +182,23 @@ export interface FileRoutesByTo {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
+  '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkoutt': typeof CheckouttRoute
+  '/checkoutt15': typeof Checkoutt15Route
+  '/checkoutt19': typeof Checkoutt19Route
+  '/checkoutt25': typeof Checkoutt25Route
+  '/checkoutt29': typeof Checkoutt29Route
+  '/checkoutt35': typeof Checkoutt35Route
   '/game2': typeof Game2Route
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/obrigado': typeof ObrigadoRoute
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
   '/quiz3': typeof Quiz3Route
@@ -125,15 +206,24 @@ export interface FileRoutesById {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
+  '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/checkoutt'
+    | '/checkoutt15'
+    | '/checkoutt19'
+    | '/checkoutt25'
+    | '/checkoutt29'
+    | '/checkoutt35'
     | '/game2'
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/obrigado'
     | '/quiz-en'
     | '/quiz2'
     | '/quiz3'
@@ -141,13 +231,22 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/api/public/process-card-payment'
+    | '/api/public/register-utmify-sale'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/checkoutt'
+    | '/checkoutt15'
+    | '/checkoutt19'
+    | '/checkoutt25'
+    | '/checkoutt29'
+    | '/checkoutt35'
     | '/game2'
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/obrigado'
     | '/quiz-en'
     | '/quiz2'
     | '/quiz3'
@@ -155,13 +254,22 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/api/public/process-card-payment'
+    | '/api/public/register-utmify-sale'
   id:
     | '__root__'
     | '/'
+    | '/checkoutt'
+    | '/checkoutt15'
+    | '/checkoutt19'
+    | '/checkoutt25'
+    | '/checkoutt29'
+    | '/checkoutt35'
     | '/game2'
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/obrigado'
     | '/quiz-en'
     | '/quiz2'
     | '/quiz3'
@@ -169,14 +277,23 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/api/public/process-card-payment'
+    | '/api/public/register-utmify-sale'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckouttRoute: typeof CheckouttRoute
+  Checkoutt15Route: typeof Checkoutt15Route
+  Checkoutt19Route: typeof Checkoutt19Route
+  Checkoutt25Route: typeof Checkoutt25Route
+  Checkoutt29Route: typeof Checkoutt29Route
+  Checkoutt35Route: typeof Checkoutt35Route
   Game2Route: typeof Game2Route
   Game3Route: typeof Game3Route
   IdPlayerRoute: typeof IdPlayerRoute
   IdPlayerEnRoute: typeof IdPlayerEnRoute
+  ObrigadoRoute: typeof ObrigadoRoute
   QuizEnRoute: typeof QuizEnRoute
   Quiz2Route: typeof Quiz2Route
   Quiz3Route: typeof Quiz3Route
@@ -184,6 +301,8 @@ export interface RootRouteChildren {
   RechargeEnRoute: typeof RechargeEnRoute
   RoletaRoute: typeof RoletaRoute
   RoletaGirarRoute: typeof RoletaGirarRoute
+  ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
+  ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -193,6 +312,48 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt': {
+      id: '/checkoutt'
+      path: '/checkoutt'
+      fullPath: '/checkoutt'
+      preLoaderRoute: typeof CheckouttRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt15': {
+      id: '/checkoutt15'
+      path: '/checkoutt15'
+      fullPath: '/checkoutt15'
+      preLoaderRoute: typeof Checkoutt15RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt19': {
+      id: '/checkoutt19'
+      path: '/checkoutt19'
+      fullPath: '/checkoutt19'
+      preLoaderRoute: typeof Checkoutt19RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt25': {
+      id: '/checkoutt25'
+      path: '/checkoutt25'
+      fullPath: '/checkoutt25'
+      preLoaderRoute: typeof Checkoutt25RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt29': {
+      id: '/checkoutt29'
+      path: '/checkoutt29'
+      fullPath: '/checkoutt29'
+      preLoaderRoute: typeof Checkoutt29RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkoutt35': {
+      id: '/checkoutt35'
+      path: '/checkoutt35'
+      fullPath: '/checkoutt35'
+      preLoaderRoute: typeof Checkoutt35RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/game2': {
@@ -221,6 +382,13 @@ declare module '@tanstack/react-router' {
       path: '/id-player-en'
       fullPath: '/id-player-en'
       preLoaderRoute: typeof IdPlayerEnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obrigado': {
+      id: '/obrigado'
+      path: '/obrigado'
+      fullPath: '/obrigado'
+      preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/quiz-en': {
@@ -272,15 +440,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoletaGirarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/process-card-payment': {
+      id: '/api/public/process-card-payment'
+      path: '/api/public/process-card-payment'
+      fullPath: '/api/public/process-card-payment'
+      preLoaderRoute: typeof ApiPublicProcessCardPaymentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/register-utmify-sale': {
+      id: '/api/public/register-utmify-sale'
+      path: '/api/public/register-utmify-sale'
+      fullPath: '/api/public/register-utmify-sale'
+      preLoaderRoute: typeof ApiPublicRegisterUtmifySaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckouttRoute: CheckouttRoute,
+  Checkoutt15Route: Checkoutt15Route,
+  Checkoutt19Route: Checkoutt19Route,
+  Checkoutt25Route: Checkoutt25Route,
+  Checkoutt29Route: Checkoutt29Route,
+  Checkoutt35Route: Checkoutt35Route,
   Game2Route: Game2Route,
   Game3Route: Game3Route,
   IdPlayerRoute: IdPlayerRoute,
   IdPlayerEnRoute: IdPlayerEnRoute,
+  ObrigadoRoute: ObrigadoRoute,
   QuizEnRoute: QuizEnRoute,
   Quiz2Route: Quiz2Route,
   Quiz3Route: Quiz3Route,
@@ -288,6 +477,8 @@ const rootRouteChildren: RootRouteChildren = {
   RechargeEnRoute: RechargeEnRoute,
   RoletaRoute: RoletaRoute,
   RoletaGirarRoute: RoletaGirarRoute,
+  ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
+  ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
