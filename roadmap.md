@@ -1,2 +1,4 @@
 - [x] Restore full international billing details across the shared Stripe checkout.
 - [x] Verify address validation and address mapping with six tests; inspect all six checkout pages and desktop/mobile screens without charging a live card.
+- [x] Convert checkout prices to the selected country's supported currency with server-verified quotes.
+- [x] Verify country changes, rounding, signed/expiring payment amounts, and mobile/desktop totals without a live charge.

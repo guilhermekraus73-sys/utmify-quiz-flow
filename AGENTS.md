@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
  
 - Keep international billing-country data, field validation and Stripe address mapping in the shared checkout-billing module so all checkout amounts use consistent billing rules.
+- Local checkout prices use USD package values, fresh exchange rates and account-supported currencies; payment handlers verify expiring HMAC quotes and never trust browser amounts.
