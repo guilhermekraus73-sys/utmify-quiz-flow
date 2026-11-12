@@ -24,7 +24,7 @@ describe("checkout billing", () => {
   test("excludes markets outside Latin America, Europe and United States", () => {
     for (const country of ["CN", "JP", "IN", "AU", "NZ", "AE", "ZA", "CA"]) {
       ok(!billingCountries.some(([code]) => code === country), country);
-      ok(validateBilling({ ...valid, country }).country, country);
+      ok(validateBilling({ ...valid, country })["country"], country);
     }
   });
 });
