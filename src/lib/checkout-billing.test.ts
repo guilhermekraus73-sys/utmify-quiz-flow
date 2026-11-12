@@ -12,13 +12,19 @@ describe("checkout billing", () => {
   test("accepts international alphanumeric postal codes", () => {
     deepStrictEqual(validateBilling({ ...valid, country: "GB", state: "", zip: "SW1A 1AA" }), {});
   });
-  test("does not require invented postal codes for UAE", () => {
-    deepStrictEqual(validateBilling({ ...valid, country: "AE", state: "", zip: "" }), {});
+  test("does not require invented postal codes for Bolivia", () => {
+    deepStrictEqual(validateBilling({ ...valid, country: "BO", state: "", zip: "" }), {});
   });
   test("preserves the complete address sent with the card", () => {
     deepStrictEqual(billingAddress(valid), { line1: "10 Main Street", line2: "Apt 2", city: "Miami", state: "FL", postal_code: "33101", country: "US" });
   });
   test("includes Latin America, Europe and United States", () => {
-    for (const country of ["US", "BR", "MX", "DE", "FR", "GB", "ES"]) ok(billingCountries.some(([code]) => code === country));
+    for (const country of ["US", "BR", "MX", "CL", "AR", "CO", "GT", "CR", "PR", "CU", "VE", "DE", "FR", "GB", "ES", "PT", "IT", "CH", "PL"]) ok(billingCountries.some(([code]) => code === country), country);
+  });
+  test("excludes markets outside Latin America, Europe and United States", () => {
+    for (const country of ["CN", "JP", "IN", "AU", "NZ", "AE", "ZA", "CA"]) {
+      ok(!billingCountries.some(([code]) => code === country), country);
+      ok(validateBilling({ ...valid, country }).country, country);
+    }
   });
 });

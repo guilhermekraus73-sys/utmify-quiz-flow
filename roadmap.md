@@ -2,3 +2,4 @@
 - [x] Verify address validation and address mapping with six tests; inspect all six checkout pages and desktop/mobile screens without charging a live card.
 - [x] Convert checkout prices to the selected country's supported currency with server-verified quotes.
 - [x] Verify country changes, rounding, signed/expiring payment amounts, and mobile/desktop totals without a live charge.
+- [x] Limit the checkout country list to Latin America, Europe and the United States; verify country selection and billing tests.
