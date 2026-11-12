@@ -229,7 +229,7 @@ function CheckoutForm({ pkg, country, setCountry, quote, quoteLoading, quoteErro
   return (
     <div className="space-y-8">
       <div aria-live="polite" className="text-sm">
-        {quoteLoading ? <p className="text-muted-foreground">Actualizando precio...</p> : quoteError ? <div className="flex items-center gap-3 text-destructive"><p>{quoteError}</p><Button variant="outline" onClick={retryQuote}>Reintentar</Button></div> : quote && <p>Total a pagar: <strong>{formatLocalPrice(quote.amount, quote.currency)}</strong>{quote.fallback && <span className="mt-1 block text-xs text-muted-foreground">La moneda local no está disponible. El pago se realizará en USD.</span>}</p>}
+        {quoteLoading ? <p className="text-muted-foreground">Actualizando precio...</p> : quoteError ? <div className="flex items-center gap-3 text-destructive"><p>{quoteError}</p><Button variant="outline" onClick={retryQuote}>Reintentar</Button></div> : quote?.fallback && <p className="text-xs text-muted-foreground">La moneda local no está disponible. El pago se realizará en USD.</p>}
       </div>
       {/* Express checkout */}
       {(paymentRequest || showWalletPreview) && (
