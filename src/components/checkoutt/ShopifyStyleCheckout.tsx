@@ -167,14 +167,6 @@ function CheckoutForm({ pkg, country, setCountry, quote, quoteLoading, quoteErro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stripe, quote?.token, quoteLoading]);
 
-  // Pre-select the visitor's country from the device time zone (falls back to US).
-  useEffect(() => {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const c = TZ_COUNTRY[tz];
-      if (c) setCountry(c);
-    } catch { /* keep default */ }
-  }, []);
   const billingValues = { country, firstName, lastName, address1, address2, city, state, zip, phone };
   const zipRequired = postalCodeRequired(country);
   const stateRequired = regionRequired(country);
@@ -335,9 +327,16 @@ function CheckoutForm({ pkg, country, setCountry, quote, quoteLoading, quoteErro
   );
 }
 
+function timezoneCountry() {
+  try { return TZ_COUNTRY[Intl.DateTimeFormat().resolvedOptions().timeZone] || undefined; } catch { return undefined; }
+}
+
+const quoteCache = new Map<string, LocalQuote>();
+
 export default function ShopifyStyleCheckout({ priceKey, currency = "USD" }: { priceKey: RechargeKey; currency?: CheckoutCurrency }) {
   const basePkg = useMemo(() => stripeCheckoutPackage(priceKey, currency), [priceKey, currency]);
-  const [country, setCountry] = useState(currency === "EUR" ? "ES" : "US");
+  const [country, setCountryState] = useState<string | null>(null);
+  const setCountry = (value: string) => setCountryState(value);
   const [quote, setQuote] = useState<LocalQuote | null>(null);
   const [quoteLoading, setQuoteLoading] = useState(true);
   const [quoteError, setQuoteError] = useState<string | null>(null);
@@ -345,9 +344,20 @@ export default function ShopifyStyleCheckout({ priceKey, currency = "USD" }: { p
   const requestQuote = useServerFn(getLocalQuote);
   useEffect(() => {
     let active = true;
-    setQuoteLoading(true); setQuote(null); setQuoteError(null);
-    requestQuote({ data: { key: priceKey, country } }).then((result) => {
+    const cacheKey = `${priceKey}:${country ?? "auto"}`;
+    const hit = quoteCache.get(cacheKey);
+    if (hit && hit.expiresAt > Date.now() + 60_000 && quoteRetry === 0) {
+      setQuote(hit); setQuoteError(null); setQuoteLoading(false);
+      if (!country) setCountryState(hit.country);
+      return;
+    }
+    setQuoteLoading(true); setQuoteError(null);
+    requestQuote({ data: { key: priceKey, country: country ?? timezoneCountry() ?? (currency === "EUR" ? "ES" : undefined) } }).then((result) => {
       if (!active) return;
+      if (result.quote) {
+        quoteCache.set(`${priceKey}:${result.quote.country}`, result.quote);
+        if (!country) { quoteCache.set(cacheKey, result.quote); setCountryState(result.quote.country); }
+      }
       setQuote(result.quote); setQuoteError(result.error); setQuoteLoading(false);
     }).catch(() => { if (active) { setQuoteError("No se pudo obtener el precio. Intenta de nuevo."); setQuoteLoading(false); } });
     return () => { active = false; };
@@ -376,7 +386,7 @@ export default function ShopifyStyleCheckout({ priceKey, currency = "USD" }: { p
             <Summary pkg={pkg} price={price} />
           </aside>
           <main className="w-full max-w-[560px] px-4 py-8 md:px-10">
-            <Elements stripe={stripePromise}><CheckoutForm key={priceKey} pkg={pkg} country={country} setCountry={setCountry} quote={quote} quoteLoading={quoteLoading} quoteError={quoteError} retryQuote={() => setQuoteRetry((value) => value + 1)} /></Elements>
+            <Elements stripe={stripePromise}><CheckoutForm key={priceKey} pkg={pkg} country={country ?? quote?.country ?? "US"} setCountry={setCountry} quote={quote} quoteLoading={quoteLoading} quoteError={quoteError} retryQuote={() => setQuoteRetry((value) => value + 1)} /></Elements>
           </main>
         </div>
         <div className="hidden bg-muted md:block md:flex-1">
