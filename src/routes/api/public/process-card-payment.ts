@@ -325,9 +325,9 @@ export const Route = createFileRoute("/api/public/process-card-payment")({
               enabled: "true",
               allow_redirects: "never",
             },
-            // Ask the issuer for 3D Secure when available so risky-looking
-            // payments get a bank confirmation instead of a straight decline.
-            payment_method_options: { card: { request_three_d_secure: "automatic" } },
+            // Always request 3D Secure when the card supports it, so the
+            // buyer confirms the payment with the bank (SMS/app) every time.
+            payment_method_options: { card: { request_three_d_secure: "any" } },
             ...(hasAddressData
               ? {
                   shipping: {
