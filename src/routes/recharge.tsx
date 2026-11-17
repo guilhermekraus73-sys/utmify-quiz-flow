@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
 import { trackFunnel } from "@/hooks/useFunnelTracking";
-import { captureUtms, withUtms } from "@/lib/utm";
+import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
 
 import membershipsBanner from "@/assets/memberships-banner.png.asset.json";
 import garenaLogo from "@/assets/garena-logo.png";
@@ -90,7 +90,7 @@ function Recharge() {
     });
   }, []);
 
-  const buildCheckoutUrl = (pkg: Package): string => withUtms(pkg.paymentUrl);
+  const buildCheckoutUrl = (pkg: Package): string => appendUtmsToUrl(pkg.paymentUrl);
 
   const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!selectedPackage || !selectedPayment) {
