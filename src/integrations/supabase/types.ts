@@ -23,6 +23,7 @@ export type Database = {
           id: string
           ip_address: string
         }
+        ComputedFields: never
         Insert: {
           attempt_type?: string
           card_last4?: string | null
