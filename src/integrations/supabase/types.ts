@@ -14,6 +14,67 @@ export type Database = {
   }
   public: {
     Tables: {
+      br_orders: {
+        Row: {
+          amount: number
+          cakto_order_id: string | null
+          created_at: string
+          customer_name: string
+          doc_number: string
+          email: string
+          failure_reason: string | null
+          id: string
+          method: string
+          package_id: number
+          paid_at: string | null
+          phone: string
+          pix_code: string | null
+          pix_expires_at: string | null
+          player_id: string | null
+          status: string
+          utms: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          cakto_order_id?: string | null
+          created_at?: string
+          customer_name: string
+          doc_number: string
+          email: string
+          failure_reason?: string | null
+          id?: string
+          method: string
+          package_id: number
+          paid_at?: string | null
+          phone: string
+          pix_code?: string | null
+          pix_expires_at?: string | null
+          player_id?: string | null
+          status?: string
+          utms?: NonNullable<Json>
+        }
+        Update: {
+          amount?: number
+          cakto_order_id?: string | null
+          created_at?: string
+          customer_name?: string
+          doc_number?: string
+          email?: string
+          failure_reason?: string | null
+          id?: string
+          method?: string
+          package_id?: number
+          paid_at?: string | null
+          phone?: string
+          pix_code?: string | null
+          pix_expires_at?: string | null
+          player_id?: string | null
+          status?: string
+          utms?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       payment_attempts: {
         Row: {
           attempt_type: string
