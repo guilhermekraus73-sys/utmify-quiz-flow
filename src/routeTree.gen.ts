@@ -33,6 +33,7 @@ import { Route as BrRechargeRouteImport } from './routes/br/recharge'
 import { Route as QuizBrRouteImport } from './routes/quiz/br'
 import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
 import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
+import { Route as BrCheckoutPacoteRouteImport } from './routes/br/checkout/$pacote'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -156,6 +157,11 @@ const ApiPublicRegisterUtmifySaleRoute =
     path: '/api/public/register-utmify-sale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const BrCheckoutPacoteRoute = BrCheckoutPacoteRouteImport.update({
+  id: '/br/checkout/$pacote',
+  path: '/br/checkout/$pacote',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -263,6 +272,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/br/checkout/$pacote'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/br/checkout/$pacote'
   id:
     | '__root__'
     | '/'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/br/checkout/$pacote'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,6 +354,7 @@ export interface RootRouteChildren {
   QuizBrRoute: typeof QuizBrRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
   ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
+  BrCheckoutPacoteRoute: typeof BrCheckoutPacoteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -514,6 +527,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRegisterUtmifySaleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/br/checkout/$pacote': {
+      id: '/br/checkout/$pacote'
+      path: '/br/checkout/$pacote'
+      fullPath: '/br/checkout/$pacote'
+      preLoaderRoute: typeof BrCheckoutPacoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -542,6 +562,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizBrRoute: QuizBrRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
   ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
+  BrCheckoutPacoteRoute: BrCheckoutPacoteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

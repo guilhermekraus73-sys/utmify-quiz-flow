@@ -51,6 +51,7 @@ function IdPlayerBr() {
       alert("Por favor, digite seu ID de jogador.");
       return;
     }
+    sessionStorage.setItem("br_player_id", playerId.trim());
     void navigate({ href: withSearch("/br/recharge") });
   };
 

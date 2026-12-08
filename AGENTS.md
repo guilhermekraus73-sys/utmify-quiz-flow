@@ -11,3 +11,4 @@
  
 - Keep international billing-country data, field validation and Stripe address mapping in the shared checkout-billing module so all checkout amounts use consistent billing rules.
 - Local checkout prices use USD package values, fresh exchange rates and account-supported currencies; payment handlers verify expiring HMAC quotes and never trust browser amounts.
+- BR funnel: /br/recharge -> /br/checkout/$pacote (own buyer form + summary) -> Shopify cart with UTMs and prefilled email; player ID passed via sessionStorage key br_player_id.

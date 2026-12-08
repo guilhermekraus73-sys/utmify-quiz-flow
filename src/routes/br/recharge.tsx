@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import React, { useEffect, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
-import { trackFunnel } from "@/hooks/useFunnelTracking";
-import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
-import { brRechargePackages, formatBrl, type BrRechargePackage } from "@/lib/br-recharge";
+import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
+import { captureUtms } from "@/lib/utm";
+import { brRechargePackages, formatBrl } from "@/lib/br-recharge";
 
 import garenaLogo from "@/assets/garena-logo.png";
 import freefireIcon from "@/assets/freefire-character.png";
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/br/recharge")({
 
 function RechargeBr() {
   const [selectedPackage, setSelectedPackage] = useState<number | null>(null);
+  const navigate = useNavigate();
   useUtmifyHotmartPixel();
 
   useEffect(() => {
@@ -48,30 +49,12 @@ function RechargeBr() {
     });
   }, []);
 
-  const buildCheckoutUrl = (pkg: BrRechargePackage): string => appendUtmsToUrl(pkg.paymentUrl);
-
-  const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleContinue = () => {
     if (!selectedPackage) {
-      e.preventDefault();
       alert("Por favor, selecione um pacote de Diamantes.");
       return;
     }
-
-    const pkg = brRechargePackages.find((p) => p.id === selectedPackage);
-    if (!pkg) {
-      e.preventDefault();
-      return;
-    }
-
-    const ttq = (window as unknown as { ttq?: { track: (n: string, p?: unknown) => void } }).ttq;
-    ttq?.track("InitiateCheckout", {
-      content_id: String(pkg.id),
-      content_name: `${pkg.diamonds} diamantes`,
-      content_type: "product",
-      quantity: 1,
-      value: pkg.priceBrl,
-      currency: "BRL",
-    });
+    void navigate({ href: withSearch(`/br/checkout/${selectedPackage}`) });
   };
 
   const selectedPack = brRechargePackages.find((p) => p.id === selectedPackage);
@@ -179,13 +162,13 @@ function RechargeBr() {
           </div>
         )}
 
-        <a
-          href={selectedPack ? buildCheckoutUrl(selectedPack) : "#"}
-          onClick={handleCheckoutClick}
+        <button
+          type="button"
+          onClick={handleContinue}
           className="go-to-checkout block text-center w-full py-3 rounded-xl font-semibold btn-primary-gradient"
         >
           Continuar
-        </a>
+        </button>
       </main>
 
       <footer className="bg-garena-dark py-6 px-4 mt-6">
