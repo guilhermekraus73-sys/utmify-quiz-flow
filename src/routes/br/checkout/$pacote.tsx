@@ -8,7 +8,7 @@ import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
 import { brRechargePackages, formatBrl } from "@/lib/br-recharge";
 
 import garenaLogo from "@/assets/garena-logo.png";
-import diamondIcon from "@/assets/diamond-icon.png";
+import diamondIcon from "@/assets/diamond-icon-br.png.asset.json";
 
 export const Route = createFileRoute("/br/checkout/$pacote")({
   loader: ({ params }) => {
@@ -183,8 +183,8 @@ function CheckoutBr() {
           <aside className="info-box order-1 md:order-2 h-fit">
             <h2 className="font-semibold text-foreground text-lg mb-4">Resumo do pedido</h2>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <img src={diamondIcon} alt="Diamantes" className="w-10 h-10" />
+              <div className="w-16 h-16 rounded-xl overflow-hidden bg-primary/10 shrink-0">
+                <img src={diamondIcon.url} alt="Diamantes" className="w-full h-full object-cover" />
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-foreground">{pkg.diamonds.toLocaleString("pt-BR")} Diamantes</p>
