@@ -71,7 +71,7 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
   }
 
   const body: Record<string, unknown> = {
-    paymentMethod: method === "pix" ? "pix" : "credit_card",
+    paymentMethod: "credit_card",
     customer: {
       name: input.name, email: input.email, phone: `55${input.phone}`,
       fingerprint: input.fingerprint, docType: "cpf", docNumber: input.cpf,
@@ -79,7 +79,6 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
     items: [{ offerId, quantity: 1 }],
     metadata: utms,
   };
-  if (method === "pix") body["pixExpiresIn"] = 1800;
   if (card) { body["card"] = { token: card.token }; body["installments"] = 1; body["antifraud_profiling_attempt_reference"] = card.ref; }
 
   try {
