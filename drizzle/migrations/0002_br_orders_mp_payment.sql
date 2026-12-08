@@ -1,0 +1,1 @@
+ALTER TABLE public.br_orders ADD COLUMN IF NOT EXISTS mp_payment_id text UNIQUE;

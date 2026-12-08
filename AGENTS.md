@@ -13,3 +13,4 @@
 - Local checkout prices use USD package values, fresh exchange rates and account-supported currencies; payment handlers verify expiring HMAC quotes and never trust browser amounts.
 - BR funnel: /br/recharge -> /br/checkout/$pacote (own buyer form + summary) -> Shopify cart with UTMs and prefilled email; player ID passed via sessionStorage key br_player_id.
 - BR checkout pays through Cakto (src/lib/cakto.server.ts, br-payment.functions.ts, /api/public/cakto-webhook); orders live in br_orders, paid only via guarded update after amount check, so webhook and polling can both confirm safely.
+- Pix in the BR checkout goes through Mercado Pago (connector gateway, src/lib/mercadopago.server.ts, /api/public/mercadopago-webhook); cards stay on Cakto. Why: user chose this split.

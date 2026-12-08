@@ -36,7 +36,7 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
   const { cakto, CaktoError } = await import("./cakto.server");
   const pkg = brRechargePackages.find((p) => p.id === input.packageId);
   const offerId = pkg ? caktoOfferIds[pkg.id] : undefined;
-  if (!pkg || !offerId) return { ok: false, error: "Pagamento indisponível para este pacote no momento." };
+  if (!pkg || (method === "card" && !offerId)) return { ok: false, error: "Pagamento indisponível para este pacote no momento." };
 
   const utms = Object.fromEntries(utmKeys.map((k) => [k, input.utms?.[k] ?? ""]).filter(([, v]) => v));
   const { data: row, error } = await supabaseAdmin.from("br_orders").insert({
@@ -45,6 +45,30 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
     player_id: input.playerId || null, utms,
   }).select("id").single();
   if (error || !row) { console.error(error); return { ok: false, error: "Não foi possível criar o pedido. Tente de novo." }; }
+
+  if (method === "pix") {
+    const { mercadopago, mpNotificationUrl } = await import("./mercadopago.server");
+    try {
+      const [first, ...rest] = input.name.split(" ");
+      const p = await mercadopago<import("./mercadopago.server").MpPayment>("v1/payments", {
+        method: "POST", idempotencyKey: `pix-${row.id}-1`,
+        body: {
+          transaction_amount: pkg.priceBrl, payment_method_id: "pix",
+          description: `Recarga Free Fire - pacote ${pkg.id}`, external_reference: row.id,
+          notification_url: mpNotificationUrl(),
+          date_of_expiration: new Date(Date.now() + 30 * 60_000).toISOString().replace("Z", "+00:00"),
+          payer: { email: input.email, first_name: first, last_name: rest.join(" ") || first, identification: { type: "CPF", number: input.cpf } },
+        },
+      });
+      const code = p.point_of_interaction?.transaction_data?.qr_code;
+      if (!code) throw new Error("no qr code");
+      await supabaseAdmin.from("br_orders").update({ mp_payment_id: String(p.id), pix_code: code, pix_expires_at: p.date_of_expiration ?? null }).eq("id", row.id);
+      return { ok: true, orderId: row.id, status: "pending", pixCode: code, pixExpiresAt: p.date_of_expiration };
+    } catch (e) {
+      await supabaseAdmin.from("br_orders").update({ status: "declined", failure_reason: e instanceof Error ? e.message.slice(0, 500) : "erro" }).eq("id", row.id);
+      return { ok: false, error: "Não foi possível gerar o Pix. Tente de novo em instantes." };
+    }
+  }
 
   const body: Record<string, unknown> = {
     paymentMethod: method === "pix" ? "pix" : "credit_card",
@@ -92,8 +116,19 @@ export const getBrOrderStatus = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ orderId: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row } = await supabaseAdmin.from("br_orders").select("status, cakto_order_id").eq("id", data.orderId).maybeSingle();
+    const { data: row } = await supabaseAdmin.from("br_orders").select("status, cakto_order_id, method").eq("id", data.orderId).maybeSingle();
     if (!row) return { status: "unknown" as const };
+    if (row.status === "pending" && row.method === "pix") {
+      try {
+        const { mercadopago, applyMpPayment } = await import("./mercadopago.server");
+        const r = await mercadopago<{ results: import("./mercadopago.server").MpPayment[] }>(
+          `v1/payments/search?external_reference=${data.orderId}&sort=date_created&criteria=desc`);
+        const approved = r.results.find((p) => p.status === "approved");
+        if (approved) await applyMpPayment(approved);
+        const { data: fresh } = await supabaseAdmin.from("br_orders").select("status").eq("id", data.orderId).maybeSingle();
+        return { status: (fresh?.status ?? row.status) as string };
+      } catch { /* fall back to stored status */ }
+    }
     if (row.status === "pending" && row.cakto_order_id) {
       try {
         const { cakto, applyCaktoOrder } = await import("./cakto.server");

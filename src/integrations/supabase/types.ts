@@ -25,6 +25,7 @@ export type Database = {
           failure_reason: string | null
           id: string
           method: string
+          mp_payment_id: string | null
           package_id: number
           paid_at: string | null
           phone: string
@@ -45,6 +46,7 @@ export type Database = {
           failure_reason?: string | null
           id?: string
           method: string
+          mp_payment_id?: string | null
           package_id: number
           paid_at?: string | null
           phone: string
@@ -64,6 +66,7 @@ export type Database = {
           failure_reason?: string | null
           id?: string
           method?: string
+          mp_payment_id?: string | null
           package_id?: number
           paid_at?: string | null
           phone?: string

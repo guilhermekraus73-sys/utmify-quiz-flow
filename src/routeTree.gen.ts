@@ -32,6 +32,7 @@ import { Route as BrIdplayerRouteImport } from './routes/br/idplayer'
 import { Route as BrRechargeRouteImport } from './routes/br/recharge'
 import { Route as QuizBrRouteImport } from './routes/quiz/br'
 import { Route as ApiPublicCaktoWebhookRouteImport } from './routes/api/public/cakto-webhook'
+import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
 import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
 import { Route as BrCheckoutPacoteRouteImport } from './routes/br/checkout/$pacote'
@@ -151,6 +152,12 @@ const ApiPublicCaktoWebhookRoute = ApiPublicCaktoWebhookRouteImport.update({
   path: '/api/public/cakto-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMercadopagoWebhookRoute =
+  ApiPublicMercadopagoWebhookRouteImport.update({
+    id: '/api/public/mercadopago-webhook',
+    path: '/api/public/mercadopago-webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicProcessCardPaymentRoute =
   ApiPublicProcessCardPaymentRouteImport.update({
     id: '/api/public/process-card-payment',
@@ -193,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
@@ -221,6 +229,7 @@ export interface FileRoutesByTo {
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
@@ -250,6 +259,7 @@ export interface FileRoutesById {
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/br/recharge'
     | '/quiz/br'
     | '/api/public/cakto-webhook'
+    | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
     | '/br/checkout/$pacote'
@@ -308,6 +319,7 @@ export interface FileRouteTypes {
     | '/br/recharge'
     | '/quiz/br'
     | '/api/public/cakto-webhook'
+    | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
     | '/br/checkout/$pacote'
@@ -336,6 +348,7 @@ export interface FileRouteTypes {
     | '/br/recharge'
     | '/quiz/br'
     | '/api/public/cakto-webhook'
+    | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
     | '/br/checkout/$pacote'
@@ -365,6 +378,7 @@ export interface RootRouteChildren {
   BrRechargeRoute: typeof BrRechargeRoute
   QuizBrRoute: typeof QuizBrRoute
   ApiPublicCaktoWebhookRoute: typeof ApiPublicCaktoWebhookRoute
+  ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
   ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
   BrCheckoutPacoteRoute: typeof BrCheckoutPacoteRoute
@@ -533,6 +547,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCaktoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mercadopago-webhook': {
+      id: '/api/public/mercadopago-webhook'
+      path: '/api/public/mercadopago-webhook'
+      fullPath: '/api/public/mercadopago-webhook'
+      preLoaderRoute: typeof ApiPublicMercadopagoWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/process-card-payment': {
       id: '/api/public/process-card-payment'
       path: '/api/public/process-card-payment'
@@ -581,6 +602,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrRechargeRoute: BrRechargeRoute,
   QuizBrRoute: QuizBrRoute,
   ApiPublicCaktoWebhookRoute: ApiPublicCaktoWebhookRoute,
+  ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
   ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
   BrCheckoutPacoteRoute: BrCheckoutPacoteRoute,

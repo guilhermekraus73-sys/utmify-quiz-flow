@@ -15,6 +15,13 @@
       "when": 1796754668013,
       "tag": "0001_create_br_orders",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796755276044,
+      "tag": "0002_br_orders_mp_payment",
+      "breakpoints": true
     }
   ]
 }
