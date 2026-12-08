@@ -7,7 +7,7 @@ import { trackFunnel, withSearch } from "@/hooks/useFunnelTracking";
 import garenaLogo from "@/assets/garena-logo.png";
 import freefireIcon from "@/assets/freefire-character.png";
 import diamondIcon from "@/assets/diamond-icon.png";
-import freefireBanner from "@/assets/freefire-banner.png";
+import freefireSeguroBanner from "@/assets/freefire-seguro-br.png.asset.json";
 import centroDeRecargaBanner from "@/assets/centro-de-recarga-br.png.asset.json";
 
 export const Route = createFileRoute("/br/idplayer")({
@@ -84,12 +84,12 @@ function IdPlayerBr() {
             </div>
           </div>
 
-          <div className="relative rounded-xl overflow-hidden">
-            <img src={freefireBanner} alt="Free Fire" className="w-full h-auto" />
-            <div className="absolute inset-y-0 left-0 w-[46%] bg-garena-dark/90 flex flex-col justify-center px-3">
-              <span className="text-sm font-bold text-primary-foreground">Free Fire</span>
-              <span className="text-[10px] font-medium text-primary-foreground/80 whitespace-nowrap">Pagamento 100% seguro</span>
-            </div>
+          <div className="rounded-xl overflow-hidden">
+            <img
+              src={freefireSeguroBanner.url}
+              alt="Free Fire. Pagamento 100% seguro"
+              className="w-full h-auto"
+            />
           </div>
         </section>
 
