@@ -8,6 +8,7 @@ import garenaLogo from "@/assets/garena-logo.png";
 import freefireIcon from "@/assets/freefire-character.png";
 import diamondIcon from "@/assets/diamond-icon.png";
 import freefireBanner from "@/assets/freefire-banner.png";
+import centroDeRecargaBanner from "@/assets/centro-de-recarga-br.png.asset.json";
 
 export const Route = createFileRoute("/br/idplayer")({
   head: () => ({
@@ -65,14 +66,12 @@ function IdPlayerBr() {
       </header>
 
       <main className="flex-1 max-w-lg mx-auto w-full p-4">
-        <div className="rounded-xl mb-6 bg-garena-dark border border-primary/30 px-4 py-5 text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <img src={diamondIcon} alt="" className="w-8 h-8" />
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary">Descubra as</span>
-            <img src={diamondIcon} alt="" className="w-8 h-8" />
-          </div>
-          <p className="text-xl font-bold text-primary-foreground">Assinaturas Free Fire!</p>
-          <p className="text-xs text-primary-foreground/70 mt-1">Diamantes e benefícios especiais para você.</p>
+        <div className="rounded-xl overflow-hidden mb-4">
+          <img
+            src={centroDeRecargaBanner.url}
+            alt="Centro de recarga: ganhe até 20% de bônus de diamantes"
+            className="w-full h-auto"
+          />
         </div>
 
         <section className="mb-6">
@@ -87,9 +86,9 @@ function IdPlayerBr() {
 
           <div className="relative rounded-xl overflow-hidden">
             <img src={freefireBanner} alt="Free Fire" className="w-full h-auto" />
-            <div className="absolute inset-y-0 left-0 w-[38%] bg-garena-dark/90 flex flex-col justify-center px-3">
+            <div className="absolute inset-y-0 left-0 w-[46%] bg-garena-dark/90 flex flex-col justify-center px-3">
               <span className="text-sm font-bold text-primary-foreground">Free Fire</span>
-              <span className="text-[10px] font-medium text-primary-foreground/80">Pagamento 100% seguro</span>
+              <span className="text-[10px] font-medium text-primary-foreground/80 whitespace-nowrap">Pagamento 100% seguro</span>
             </div>
           </div>
         </section>
