@@ -8,5 +8,4 @@
 - [x] Create /br/recharge with BRL package prices, Portuguese copy and tracked Shopify checkout links.
 - [x] Test the complete Brazilian funnel on desktop and mobile, including price conversion and UTM preservation.
 
-- [ ] Criar produto "Metodo FF" com 6 ofertas na Cakto e ligar os IDs no checkout BR
-- [ ] Integrar Cakto no checkout BR (código pronto; falta IDs das ofertas e segredo do webhook)
+- [ ] Publish the site and register the Cakto webhook at /api/public/cakto-webhook (waits on user).
