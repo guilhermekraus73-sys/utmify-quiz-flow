@@ -2,12 +2,12 @@ import { test } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert/strict";
 import { brRechargePackages, formatBrl } from "./br-recharge";
 
-test("os seis pacotes brasileiros convertem os valores em dólar para real", () => {
+test("os seis pacotes brasileiros usam os preços fixos em real", () => {
   deepStrictEqual(
     brRechargePackages.map((pkg) => pkg.priceBrl),
-    [56.36, 90.52, 113.29, 142.32, 170.22, 199.25],
+    [39.9, 79.9, 109.9, 129.9, 159.9, 189.9],
   );
-  strictEqual(formatBrl(brRechargePackages[0]!.priceBrl).replace(/\s/g, " "), "R$ 56,36");
+  strictEqual(formatBrl(brRechargePackages[0]!.priceBrl).replace(/\s/g, " "), "R$ 39,90");
 });
 
 test("a versão brasileira mantém os seis carrinhos Shopify existentes", () => {
