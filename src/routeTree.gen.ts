@@ -28,6 +28,9 @@ import { Route as RechargeRouteImport } from './routes/recharge'
 import { Route as RechargeEnRouteImport } from './routes/recharge-en'
 import { Route as RoletaRouteImport } from './routes/roleta'
 import { Route as RoletaGirarRouteImport } from './routes/roleta-girar'
+import { Route as BrIdplayerRouteImport } from './routes/br/idplayer'
+import { Route as BrRechargeRouteImport } from './routes/br/recharge'
+import { Route as QuizBrRouteImport } from './routes/quiz/br'
 import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
 import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
 
@@ -126,6 +129,21 @@ const RoletaGirarRoute = RoletaGirarRouteImport.update({
   path: '/roleta-girar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrIdplayerRoute = BrIdplayerRouteImport.update({
+  id: '/br/idplayer',
+  path: '/br/idplayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrRechargeRoute = BrRechargeRouteImport.update({
+  id: '/br/recharge',
+  path: '/br/recharge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizBrRoute = QuizBrRouteImport.update({
+  id: '/quiz/br',
+  path: '/quiz/br',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicProcessCardPaymentRoute =
   ApiPublicProcessCardPaymentRouteImport.update({
     id: '/api/public/process-card-payment',
@@ -159,6 +177,9 @@ export interface FileRoutesByFullPath {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/br/idplayer': typeof BrIdplayerRoute
+  '/br/recharge': typeof BrRechargeRoute
+  '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
@@ -182,6 +203,9 @@ export interface FileRoutesByTo {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/br/idplayer': typeof BrIdplayerRoute
+  '/br/recharge': typeof BrRechargeRoute
+  '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
@@ -206,6 +230,9 @@ export interface FileRoutesById {
   '/recharge-en': typeof RechargeEnRoute
   '/roleta': typeof RoletaRoute
   '/roleta-girar': typeof RoletaGirarRoute
+  '/br/idplayer': typeof BrIdplayerRoute
+  '/br/recharge': typeof BrRechargeRoute
+  '/quiz/br': typeof QuizBrRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
 }
@@ -231,6 +258,9 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/br/idplayer'
+    | '/br/recharge'
+    | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
   fileRoutesByTo: FileRoutesByTo
@@ -254,6 +284,9 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/br/idplayer'
+    | '/br/recharge'
+    | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
   id:
@@ -277,6 +310,9 @@ export interface FileRouteTypes {
     | '/recharge-en'
     | '/roleta'
     | '/roleta-girar'
+    | '/br/idplayer'
+    | '/br/recharge'
+    | '/quiz/br'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
   fileRoutesById: FileRoutesById
@@ -301,6 +337,9 @@ export interface RootRouteChildren {
   RechargeEnRoute: typeof RechargeEnRoute
   RoletaRoute: typeof RoletaRoute
   RoletaGirarRoute: typeof RoletaGirarRoute
+  BrIdplayerRoute: typeof BrIdplayerRoute
+  BrRechargeRoute: typeof BrRechargeRoute
+  QuizBrRoute: typeof QuizBrRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
   ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
 }
@@ -440,6 +479,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RoletaGirarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/br/idplayer': {
+      id: '/br/idplayer'
+      path: '/br/idplayer'
+      fullPath: '/br/idplayer'
+      preLoaderRoute: typeof BrIdplayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/br/recharge': {
+      id: '/br/recharge'
+      path: '/br/recharge'
+      fullPath: '/br/recharge'
+      preLoaderRoute: typeof BrRechargeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz/br': {
+      id: '/quiz/br'
+      path: '/quiz/br'
+      fullPath: '/quiz/br'
+      preLoaderRoute: typeof QuizBrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/process-card-payment': {
       id: '/api/public/process-card-payment'
       path: '/api/public/process-card-payment'
@@ -477,6 +537,9 @@ const rootRouteChildren: RootRouteChildren = {
   RechargeEnRoute: RechargeEnRoute,
   RoletaRoute: RoletaRoute,
   RoletaGirarRoute: RoletaGirarRoute,
+  BrIdplayerRoute: BrIdplayerRoute,
+  BrRechargeRoute: BrRechargeRoute,
+  QuizBrRoute: QuizBrRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
   ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
 }

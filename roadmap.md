@@ -3,3 +3,7 @@
 - [x] Convert checkout prices to the selected country's supported currency with server-verified quotes.
 - [x] Verify country changes, rounding, signed/expiring payment amounts, and mobile/desktop totals without a live charge.
 - [x] Limit the checkout country list to Latin America, Europe and the United States; verify country selection and billing tests.
+- [x] Create the Portuguese quiz at /quiz/br with navigation to /br/idplayer.
+- [x] Create the Portuguese player-ID page at /br/idplayer with navigation to /br/recharge.
+- [x] Create /br/recharge with BRL package prices, Portuguese copy and tracked Shopify checkout links.
+- [x] Test the complete Brazilian funnel on desktop and mobile, including price conversion and UTM preservation.
