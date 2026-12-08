@@ -154,6 +154,23 @@ function CheckoutBr() {
               ))}
             </div>
 
+            {method === "card" && (
+              <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <Lock className="w-4 h-4 text-primary" />
+                  <span className="text-sm font-semibold text-foreground">Cartão de crédito em ambiente seguro</span>
+                </div>
+                <p className="text-xs text-muted-foreground mb-3">
+                  Ao continuar, você digita número, validade e CVV na página protegida do pagamento. Seus dados do cartão não passam por este site.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {["VISA", "MASTERCARD", "ELO", "AMEX", "HIPERCARD"].map((b) => (
+                    <span key={b} className="text-[10px] font-bold px-2 py-1 rounded bg-card border border-border text-foreground">{b}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <p className="text-xs text-muted-foreground mt-4">Pagamento seguro. Confira o ID do jogador no resumo.</p>
             {error && <p role="alert" className="text-sm text-destructive font-medium mt-3">{error}</p>}
 
