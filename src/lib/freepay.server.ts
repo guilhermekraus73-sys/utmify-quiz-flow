@@ -2,7 +2,8 @@
 const BASE = "https://api.freepaybrasil.com";
 
 export async function freepay<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const pub = process.env["FREEPAY_PUBLIC_KEY"], sec = process.env["FREEPAY_SECRET_KEY"];
+  // The saved values are in swapped fields: FREEPAY_SECRET_KEY holds the public key and vice versa.
+  const pub = process.env["FREEPAY_SECRET_KEY"], sec = process.env["FREEPAY_PUBLIC_KEY"];
   if (!pub || !sec) throw new Error("FreePay is not configured");
   const res = await fetch(`${BASE}${path}`, {
     method: init.method ?? "GET",
