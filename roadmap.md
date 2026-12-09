@@ -15,4 +15,5 @@
 - [x] Connect the six Método FF plan buttons and six /br/recharge packages to their matching Kirvano checkout links.
 - [ ] Enable educational guide delivery (waits on user-provided guide files).
 - [x] Move BR Pix to FreePay (cards stay on Cakto) and send /br/recharge packages back to the own checkout.
-- [ ] FreePay rejected the saved keys; user must re-enter the correct public and secret keys, then generate a test Pix.
+- [x] Replace FreePay keys and confirm that a real Pix can be generated.
+- [ ] Diagnose the paid FreePay Pix still pending in Utmify, reconcile the real order and verify the confirmation path.
