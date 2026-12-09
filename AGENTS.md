@@ -14,3 +14,4 @@
 - BR funnel: /br/recharge -> /br/checkout/$pacote (own buyer form + summary) -> Shopify cart with UTMs and prefilled email; player ID passed via sessionStorage key br_player_id.
 - BR checkout pays through Cakto (src/lib/cakto.server.ts, br-payment.functions.ts, /api/public/cakto-webhook); orders live in br_orders, paid only via guarded update after amount check, so webhook and polling can both confirm safely.
 - Pix in the BR checkout goes through Mercado Pago (connector gateway, src/lib/mercadopago.server.ts, /api/public/mercadopago-webhook); cards stay on Cakto. Why: user chose this split.
+- BR orders are reported to Utmify from src/lib/utmify-br.server.ts on Pix creation and on every guarded status change (MP and Cakto). Why: Utmify tracks the BR funnel; failures are logged and never block payment.

@@ -66,6 +66,12 @@ export function mapCaktoStatus(status: string): "paid" | "declined" | "refunded"
 
 /** Applies a Cakto order state to br_orders, guarded so a paid order is marked once. */
 export async function applyCaktoOrder(order: { id: string; status: string; amount: number | null }) {
+  const r = await applyCaktoOrderInner(order);
+  if (r.changed && r.rowId) { const { sendBrOrderToUtmify } = await import("./utmify-br.server"); await sendBrOrderToUtmify(r.rowId); }
+  return { changed: r.changed };
+}
+
+async function applyCaktoOrderInner(order: { id: string; status: string; amount: number | null }) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const next = mapCaktoStatus(order.status);
   if (!next) return { changed: false };
@@ -82,15 +88,15 @@ export async function applyCaktoOrder(order: { id: string; status: string; amoun
       .update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", row.id).in("status", ["pending", "declined"]).select("id");
     if (upErr) throw upErr;
-    return { changed: (data ?? []).length > 0 };
+    return { changed: (data ?? []).length > 0, rowId: row.id };
   }
   if (next === "refunded") {
     const { error: upErr } = await supabaseAdmin.from("br_orders").update({ status: "refunded" }).eq("id", row.id);
     if (upErr) throw upErr;
-    return { changed: true };
+    return { changed: true, rowId: row.id };
   }
   const { data, error: upErr } = await supabaseAdmin.from("br_orders")
     .update({ status: next }).eq("id", row.id).eq("status", "pending").select("id");
   if (upErr) throw upErr;
-  return { changed: (data ?? []).length > 0 };
+  return { changed: (data ?? []).length > 0, rowId: row.id };
 }

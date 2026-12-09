@@ -63,6 +63,7 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
       const code = p.point_of_interaction?.transaction_data?.qr_code;
       if (!code) throw new Error("no qr code");
       await supabaseAdmin.from("br_orders").update({ mp_payment_id: String(p.id), pix_code: code, pix_expires_at: p.date_of_expiration ?? null }).eq("id", row.id);
+      { const { sendBrOrderToUtmify } = await import("./utmify-br.server"); await sendBrOrderToUtmify(row.id); }
       return { ok: true, orderId: row.id, status: "pending", pixCode: code, pixExpiresAt: p.date_of_expiration };
     } catch (e) {
       await supabaseAdmin.from("br_orders").update({ status: "declined", failure_reason: e instanceof Error ? e.message.slice(0, 500) : "erro" }).eq("id", row.id);

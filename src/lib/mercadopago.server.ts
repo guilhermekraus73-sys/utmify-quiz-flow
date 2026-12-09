@@ -47,12 +47,14 @@ export async function applyMpPayment(p: MpPayment) {
       console.error(`MP payment ${p.id} amount mismatch for order ${row.id}`);
       return;
     }
-    const { error } = await supabaseAdmin.from("br_orders")
+    const { data: changed, error } = await supabaseAdmin.from("br_orders")
       .update({ status: "paid", paid_at: new Date().toISOString(), mp_payment_id: String(p.id) })
-      .eq("id", row.id).in("status", ["pending", "declined"]);
+      .eq("id", row.id).in("status", ["pending", "declined"]).select("id");
     if (error) throw error;
+    if ((changed ?? []).length > 0) { const { sendBrOrderToUtmify } = await import("./utmify-br.server"); await sendBrOrderToUtmify(row.id); }
   } else if ((p.status === "refunded" || p.status === "charged_back") && row.mp_payment_id === String(p.id)) {
     const { error } = await supabaseAdmin.from("br_orders").update({ status: "refunded" }).eq("id", row.id);
     if (error) throw error;
+    const { sendBrOrderToUtmify } = await import("./utmify-br.server"); await sendBrOrderToUtmify(row.id);
   }
 }
