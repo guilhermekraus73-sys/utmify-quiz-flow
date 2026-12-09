@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Check, Crosshair, Diamond, Layers3, ShieldCheck, Swords, Trophy, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { metodoFfPlans } from "@/lib/metodo-ff";
 import { formatBrl } from "@/lib/br-recharge";
-import { captureUtms } from "@/lib/utm";
+import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
 import battleImage from "@/assets/quiz/q1-battle-royale.jpg";
 import skinsImage from "@/assets/quiz/q9-skins.jpg";
 import ranksImage from "@/assets/quiz/q7-ranks.jpg";
@@ -23,8 +22,10 @@ export const Route = createFileRoute("/")({
 });
 
 function MetodoFf() {
-  const [selectedPlan, setSelectedPlan] = useState<(typeof metodoFfPlans)[number] | null>(null);
   useEffect(() => { document.documentElement.lang = "pt-BR"; captureUtms(); }, []);
+  const openPlanCheckout = (plan: (typeof metodoFfPlans)[number]) => {
+    window.location.assign(appendUtmsToUrl(plan.paymentUrl));
+  };
   const showPlans = () => document.getElementById("planos")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 
   return (
@@ -69,7 +70,7 @@ function MetodoFf() {
               <div className="mb-5 h-px bg-border" />
               <p className="mb-4 text-xs font-semibold uppercase text-muted-foreground">{index === 0 ? "Sua base de jogo" : `Tudo do ${metodoFfPlans[index - 1]?.name} + mais`}</p>
               <ul className="mb-7 flex-1 space-y-3">{plan.benefits.map((benefit, i) => <li key={benefit} className={`flex items-start gap-2.5 text-sm leading-relaxed ${i === plan.benefits.length - 1 ? "text-foreground" : "text-muted-foreground"}`}><Check className="mt-1 size-3.5 shrink-0 text-primary" />{benefit}</li>)}</ul>
-              <Button variant={plan.id === 4 ? "default" : "outline"} onClick={() => setSelectedPlan(plan)} className="h-11 w-full justify-between">Ver plano {plan.name} <ArrowUpRight /></Button>
+              <Button variant={plan.id === 4 ? "default" : "outline"} onClick={() => openPlanCheckout(plan)} className="h-11 w-full justify-between">Comprar {plan.name} <ArrowUpRight /></Button>
             </article>)}
           </div>
           <p className="mt-6 text-center text-xs leading-relaxed text-muted-foreground">Conteúdo educacional independente. Os planos não prometem patentes, skins ou diamantes gratuitos.</p>
@@ -88,7 +89,6 @@ function MetodoFf() {
         </Accordion></section>
       </main>
       <footer className="border-t border-border"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8 md:px-10"><span className="metodo-display text-2xl font-bold">MÉTODO <span className="text-primary">FF.</span></span><p className="max-w-sm text-xs text-muted-foreground">© Método FF. Projeto independente. Free Fire e suas marcas pertencem aos respectivos titulares.</p></div></footer>
-      <Dialog open={selectedPlan !== null} onOpenChange={(open) => { if (!open) setSelectedPlan(null); }}><DialogContent className="metodo-page bg-card text-foreground"><DialogHeader><DialogTitle className="metodo-display text-3xl uppercase">Método FF · {selectedPlan?.name}</DialogTitle><DialogDescription>{selectedPlan?.subtitle}</DialogDescription></DialogHeader><p className="text-3xl font-bold text-primary">{formatBrl(selectedPlan?.priceBrl ?? 0)}</p><ul className="space-y-3">{selectedPlan?.benefits.map((benefit) => <li key={benefit} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{benefit}</li>)}</ul><p className="border-t border-border pt-4 text-sm text-muted-foreground">Guias em preparação. A compra deste conteúdo ainda não está disponível.</p><Button onClick={() => setSelectedPlan(null)} variant="outline">Voltar aos planos</Button></DialogContent></Dialog>
     </div>
   );
 }

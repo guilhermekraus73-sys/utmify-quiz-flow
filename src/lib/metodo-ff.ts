@@ -12,6 +12,7 @@ const levels = [
 export const metodoFfPlans = brRechargePackages.map((pkg, index) => ({
   id: pkg.id,
   priceBrl: pkg.priceBrl,
+  paymentUrl: pkg.paymentUrl,
   name: levels[index]?.name ?? "",
   subtitle: levels[index]?.subtitle ?? "",
   benefits: levels.slice(0, index + 1).map((level) => level.benefit),

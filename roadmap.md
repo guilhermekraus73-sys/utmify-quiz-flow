@@ -5,11 +5,12 @@
 - [x] Limit the checkout country list to Latin America, Europe and the United States; verify country selection and billing tests.
 - [x] Create the Portuguese quiz at /quiz/br with navigation to /br/idplayer.
 - [x] Create the Portuguese player-ID page at /br/idplayer with navigation to /br/recharge.
-- [x] Create /br/recharge with BRL package prices, Portuguese copy and tracked Shopify checkout links.
+- [x] Create /br/recharge with BRL package prices, Portuguese copy and tracked Kirvano checkout links.
 - [x] Test the complete Brazilian funnel on desktop and mobile, including price conversion and UTM preservation.
 
-- [ ] Publish the site and register the Cakto webhook at /api/public/cakto-webhook (waits on user).
+- [ ] Publish the site so the Kirvano checkout links are live on the public domains (waits on user).
 - [x] Move the existing root quiz to /quiz without changing /quiz/br.
 - [x] Create the Método FF homepage with six progressively richer plans at the BR recharge prices.
 - [x] Verify homepage, quiz and package navigation on desktop and mobile.
-- [ ] Enable educational guide sales and delivery (waits on user-provided guide files; current recharge checkout remains unchanged).
+- [x] Connect the six Método FF plan buttons and six /br/recharge packages to their matching Kirvano checkout links.
+- [ ] Enable educational guide delivery (waits on user-provided guide files).
