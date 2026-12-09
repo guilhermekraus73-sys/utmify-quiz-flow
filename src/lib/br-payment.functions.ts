@@ -47,24 +47,26 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
   if (error || !row) { console.error(error); return { ok: false, error: "Não foi possível criar o pedido. Tente de novo." }; }
 
   if (method === "pix") {
-    const { mercadopago, mpNotificationUrl } = await import("./mercadopago.server");
+    const { freepay, freepayPostbackUrl, pixCodeOf } = await import("./freepay.server");
     try {
-      const [first, ...rest] = input.name.split(" ");
-      const p = await mercadopago<import("./mercadopago.server").MpPayment>("v1/payments", {
-        method: "POST", idempotencyKey: `pix-${row.id}-1`,
+      const cents = Math.round(pkg.priceBrl * 100);
+      const raw = await freepay<{ data?: import("./freepay.server").FreepayTx } & import("./freepay.server").FreepayTx>("/v1/payment-transaction/create", {
+        method: "POST",
         body: {
-          transaction_amount: pkg.priceBrl, payment_method_id: "pix",
-          description: `Recarga Free Fire - pacote ${pkg.id}`, external_reference: row.id,
-          notification_url: mpNotificationUrl(),
-          date_of_expiration: new Date(Date.now() + 30 * 60_000).toISOString().replace("Z", "+00:00"),
-          payer: { email: input.email, first_name: first, last_name: rest.join(" ") || first, identification: { type: "CPF", number: input.cpf } },
+          amount: cents, payment_method: "pix", postback_url: freepayPostbackUrl(), external_ref: row.id,
+          customer: { name: input.name, email: input.email, phone: input.phone, document: { type: "cpf", number: input.cpf } },
+          items: [{ title: `Recarga Free Fire - pacote ${pkg.id}`, unit_price: cents, quantity: 1, tangible: false }],
+          pix: { expires_in_days: 1 },
+          metadata: { order_id: row.id, checkout_url: "https://utmify-quiz-flow.lovable.app/br/checkout" },
         },
       });
-      const code = p.point_of_interaction?.transaction_data?.qr_code;
-      if (!code) throw new Error("no qr code");
-      await supabaseAdmin.from("br_orders").update({ mp_payment_id: String(p.id), pix_code: code, pix_expires_at: p.date_of_expiration ?? null }).eq("id", row.id);
+      const tx = raw.data ?? raw;
+      const code = pixCodeOf(tx.pix ?? null);
+      if (!tx.id || !code) { console.error("FreePay pix without code", JSON.stringify(tx).slice(0, 500)); throw new Error("no qr code"); }
+      const expires = new Date(Date.now() + 30 * 60_000).toISOString();
+      await supabaseAdmin.from("br_orders").update({ freepay_transaction_id: tx.id, pix_code: code, pix_expires_at: expires }).eq("id", row.id);
       { const { sendBrOrderToUtmify } = await import("./utmify-br.server"); await sendBrOrderToUtmify(row.id); }
-      return { ok: true, orderId: row.id, status: "pending", pixCode: code, pixExpiresAt: p.date_of_expiration };
+      return { ok: true, orderId: row.id, status: "pending", pixCode: code, pixExpiresAt: expires };
     } catch (e) {
       await supabaseAdmin.from("br_orders").update({ status: "declined", failure_reason: e instanceof Error ? e.message.slice(0, 500) : "erro" }).eq("id", row.id);
       return { ok: false, error: "Não foi possível gerar o Pix. Tente de novo em instantes." };
@@ -116,8 +118,16 @@ export const getBrOrderStatus = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ orderId: z.string().uuid() }).parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row } = await supabaseAdmin.from("br_orders").select("status, cakto_order_id, method").eq("id", data.orderId).maybeSingle();
+    const { data: row } = await supabaseAdmin.from("br_orders").select("status, cakto_order_id, method, freepay_transaction_id").eq("id", data.orderId).maybeSingle();
     if (!row) return { status: "unknown" as const };
+    if (row.status === "pending" && row.freepay_transaction_id) {
+      try {
+        const { syncFreepayTransaction } = await import("./freepay.server");
+        await syncFreepayTransaction(row.freepay_transaction_id);
+        const { data: fresh } = await supabaseAdmin.from("br_orders").select("status").eq("id", data.orderId).maybeSingle();
+        return { status: (fresh?.status ?? row.status) as string };
+      } catch { /* fall back to stored status */ }
+    }
     if (row.status === "pending" && row.method === "pix") {
       try {
         const { mercadopago, applyMpPayment } = await import("./mercadopago.server");

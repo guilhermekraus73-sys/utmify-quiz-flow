@@ -1,9 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
 import { trackFunnel } from "@/hooks/useFunnelTracking";
-import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
+import { captureUtms } from "@/lib/utm";
 import { brRechargePackages, formatBrl } from "@/lib/br-recharge";
 
 import garenaLogo from "@/assets/garena-logo.png";
@@ -35,6 +35,7 @@ export const Route = createFileRoute("/br/recharge")({
 function RechargeBr() {
   const [selectedPackage, setSelectedPackage] = useState<number | null>(null);
   useUtmifyHotmartPixel();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.documentElement.lang = "pt-BR";
@@ -55,7 +56,7 @@ function RechargeBr() {
       alert("Por favor, selecione um pacote de Diamantes.");
       return;
     }
-    window.location.assign(appendUtmsToUrl(pkg.paymentUrl));
+    void navigate({ to: "/br/checkout/$pacote", params: { pacote: String(pkg.id) } });
   };
 
   const selectedPack = brRechargePackages.find((p) => p.id === selectedPackage);

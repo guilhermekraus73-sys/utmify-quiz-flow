@@ -23,6 +23,7 @@ export type Database = {
           doc_number: string
           email: string
           failure_reason: string | null
+          freepay_transaction_id: string | null
           id: string
           method: string
           mp_payment_id: string | null
@@ -44,6 +45,7 @@ export type Database = {
           doc_number: string
           email: string
           failure_reason?: string | null
+          freepay_transaction_id?: string | null
           id?: string
           method: string
           mp_payment_id?: string | null
@@ -64,6 +66,7 @@ export type Database = {
           doc_number?: string
           email?: string
           failure_reason?: string | null
+          freepay_transaction_id?: string | null
           id?: string
           method?: string
           mp_payment_id?: string | null

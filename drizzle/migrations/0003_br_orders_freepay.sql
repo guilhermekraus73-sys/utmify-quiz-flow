@@ -1,0 +1,1 @@
+ALTER TABLE public.br_orders ADD COLUMN IF NOT EXISTS freepay_transaction_id text UNIQUE;

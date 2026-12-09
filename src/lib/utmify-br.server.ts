@@ -18,7 +18,7 @@ export async function sendBrOrderToUtmify(orderId: string) {
     const utms = (o.utms ?? {}) as Record<string, string>;
     const payload = {
       orderId: o.id,
-      platform: o.method === "pix" ? "MercadoPago" : "Cakto",
+      platform: o.method === "pix" ? (o.freepay_transaction_id ? "FreePay" : "MercadoPago") : "Cakto",
       paymentMethod: o.method === "pix" ? "pix" : "credit_card",
       status,
       createdAt: fmt(o.created_at),

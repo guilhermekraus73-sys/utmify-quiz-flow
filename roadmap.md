@@ -8,9 +8,11 @@
 - [x] Create /br/recharge with BRL package prices, Portuguese copy and tracked Kirvano checkout links.
 - [x] Test the complete Brazilian funnel on desktop and mobile, including price conversion and UTM preservation.
 
-- [ ] Publish the site so the Kirvano checkout links are live on the public domains (waits on user).
+- [ ] Publish the site so the Kirvano and FreePay changes are live on the public domains (waits on user).
 - [x] Move the existing root quiz to /quiz without changing /quiz/br.
 - [x] Create the Método FF homepage with six progressively richer plans at the BR recharge prices.
 - [x] Verify homepage, quiz and package navigation on desktop and mobile.
 - [x] Connect the six Método FF plan buttons and six /br/recharge packages to their matching Kirvano checkout links.
 - [ ] Enable educational guide delivery (waits on user-provided guide files).
+- [x] Move BR Pix to FreePay (cards stay on Cakto) and send /br/recharge packages back to the own checkout.
+- [ ] FreePay rejected the saved keys; user must re-enter the correct public and secret keys, then generate a test Pix.

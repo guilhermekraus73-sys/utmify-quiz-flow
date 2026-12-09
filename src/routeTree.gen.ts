@@ -34,6 +34,7 @@ import { Route as BrRechargeRouteImport } from './routes/br/recharge'
 import { Route as QuizIndexRouteImport } from './routes/quiz.index'
 import { Route as QuizBrRouteImport } from './routes/quiz/br'
 import { Route as ApiPublicCaktoWebhookRouteImport } from './routes/api/public/cakto-webhook'
+import { Route as ApiPublicFreepayWebhookRouteImport } from './routes/api/public/freepay-webhook'
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
 import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
@@ -164,6 +165,11 @@ const ApiPublicCaktoWebhookRoute = ApiPublicCaktoWebhookRouteImport.update({
   path: '/api/public/cakto-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFreepayWebhookRoute = ApiPublicFreepayWebhookRouteImport.update({
+  id: '/api/public/freepay-webhook',
+  path: '/api/public/freepay-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMercadopagoWebhookRoute =
   ApiPublicMercadopagoWebhookRouteImport.update({
     id: '/api/public/mercadopago-webhook',
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/quiz/br': typeof QuizBrRoute
   '/quiz/': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/freepay-webhook': typeof ApiPublicFreepayWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/quiz/br': typeof QuizBrRoute
   '/quiz': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/freepay-webhook': typeof ApiPublicFreepayWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/quiz/br': typeof QuizBrRoute
   '/quiz/': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
+  '/api/public/freepay-webhook': typeof ApiPublicFreepayWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/quiz/'
     | '/api/public/cakto-webhook'
+    | '/api/public/freepay-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/quiz'
     | '/api/public/cakto-webhook'
+    | '/api/public/freepay-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/quiz/br'
     | '/quiz/'
     | '/api/public/cakto-webhook'
+    | '/api/public/freepay-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   BrIdplayerRoute: typeof BrIdplayerRoute
   BrRechargeRoute: typeof BrRechargeRoute
   ApiPublicCaktoWebhookRoute: typeof ApiPublicCaktoWebhookRoute
+  ApiPublicFreepayWebhookRoute: typeof ApiPublicFreepayWebhookRoute
   ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
   ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
@@ -583,6 +596,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCaktoWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/freepay-webhook': {
+      id: '/api/public/freepay-webhook'
+      path: '/api/public/freepay-webhook'
+      fullPath: '/api/public/freepay-webhook'
+      preLoaderRoute: typeof ApiPublicFreepayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/mercadopago-webhook': {
       id: '/api/public/mercadopago-webhook'
       path: '/api/public/mercadopago-webhook'
@@ -650,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   BrIdplayerRoute: BrIdplayerRoute,
   BrRechargeRoute: BrRechargeRoute,
   ApiPublicCaktoWebhookRoute: ApiPublicCaktoWebhookRoute,
+  ApiPublicFreepayWebhookRoute: ApiPublicFreepayWebhookRoute,
   ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
   ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
