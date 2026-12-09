@@ -6,7 +6,7 @@ const fmt = (iso: string | null) => (iso ? new Date(iso).toISOString().replace("
 /** Sends a BR order's current state to Utmify. Never throws: a tracking failure must not affect the payment. */
 export async function sendBrOrderToUtmify(orderId: string) {
   try {
-    const token = process.env["UTMIFY_API_TOKEN"];
+    const token = process.env["UTMIFY_BR_API_TOKEN"] || process.env["UTMIFY_API_TOKEN"];
     if (!token) { console.error("[UTMIFY-BR] token missing"); return; }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: o } = await supabaseAdmin.from("br_orders").select("*").eq("id", orderId).maybeSingle();
