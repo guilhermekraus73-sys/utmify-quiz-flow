@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, BookOpen, Check, Crosshair, Diamond, Gamepad2, Layers3, ShieldCheck, Swords, Trophy, Zap } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Check, Crosshair, Diamond, Layers3, ShieldCheck, Swords, Trophy, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -34,7 +34,6 @@ function MetodoFf() {
           <Link to="/" className="flex items-center gap-2.5" aria-label="Método FF, início"><span className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground"><Crosshair className="size-6" /></span><span className="metodo-display text-3xl font-bold">MÉTODO <span className="text-primary">FF</span></span></Link>
           <nav className="flex items-center gap-4 md:gap-8" aria-label="Navegação principal">
             <Button variant="ghost" onClick={showPlans} className="hidden sm:inline-flex">Os planos</Button>
-            <Button asChild variant="ghost" className="hidden md:inline-flex"><Link to="/quiz">Quiz Free Fire <ArrowUpRight /></Link></Button>
             <Button onClick={showPlans} className="h-10">Explorar planos <ArrowUpRight /></Button>
           </nav>
         </div>
@@ -88,7 +87,7 @@ function MetodoFf() {
           <AccordionItem value="official"><AccordionTrigger>O Método FF é oficial da Garena?</AccordionTrigger><AccordionContent>Não. Método FF é um projeto educacional independente, sem vínculo oficial com a Garena ou o Free Fire.</AccordionContent></AccordionItem>
         </Accordion></section>
       </main>
-      <footer className="border-t border-border"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8 md:px-10"><span className="metodo-display text-2xl font-bold">MÉTODO <span className="text-primary">FF.</span></span><p className="max-w-sm text-xs text-muted-foreground">© Método FF. Projeto independente. Free Fire e suas marcas pertencem aos respectivos titulares.</p><Button asChild variant="ghost" size="sm"><Link to="/quiz">Fazer o quiz <Gamepad2 /></Link></Button></div></footer>
+      <footer className="border-t border-border"><div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-8 md:px-10"><span className="metodo-display text-2xl font-bold">MÉTODO <span className="text-primary">FF.</span></span><p className="max-w-sm text-xs text-muted-foreground">© Método FF. Projeto independente. Free Fire e suas marcas pertencem aos respectivos titulares.</p></div></footer>
       <Dialog open={selectedPlan !== null} onOpenChange={(open) => { if (!open) setSelectedPlan(null); }}><DialogContent className="metodo-page bg-card text-foreground"><DialogHeader><DialogTitle className="metodo-display text-3xl uppercase">Método FF · {selectedPlan?.name}</DialogTitle><DialogDescription>{selectedPlan?.subtitle}</DialogDescription></DialogHeader><p className="text-3xl font-bold text-primary">{formatBrl(selectedPlan?.priceBrl ?? 0)}</p><ul className="space-y-3">{selectedPlan?.benefits.map((benefit) => <li key={benefit} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{benefit}</li>)}</ul><p className="border-t border-border pt-4 text-sm text-muted-foreground">Guias em preparação. A compra deste conteúdo ainda não está disponível.</p><Button onClick={() => setSelectedPlan(null)} variant="outline">Voltar aos planos</Button></DialogContent></Dialog>
     </div>
   );
