@@ -280,3 +280,32 @@
     to { transform: translateX(-50%); }
   }
 }
+
+/* Método FF: isolated editorial gaming theme; recharge pages keep their theme. */
+.metodo-page {
+  --background: oklch(0.145 0.009 155);
+  --foreground: oklch(0.96 0.008 110);
+  --card: oklch(0.185 0.008 155);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.89 0.19 125);
+  --primary-foreground: oklch(0.16 0.025 145);
+  --secondary: oklch(0.17 0.01 155);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.23 0.008 155);
+  --muted-foreground: oklch(0.74 0.015 130);
+  --accent: oklch(0.27 0.025 140);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.3 0.01 155);
+  --input: var(--border);
+  --ring: var(--primary);
+  --hero-shade: linear-gradient(90deg, oklch(0.12 0.012 155 / 0.97), oklch(0.12 0.012 155 / 0.86) 36%, oklch(0.12 0.012 155 / 0.2) 75%), linear-gradient(0deg, var(--background), transparent 45%);
+  font-family: 'Barlow', ui-sans-serif, sans-serif;
+  letter-spacing: 0;
+}
+.metodo-display { font-family: 'Barlow Condensed', ui-sans-serif, sans-serif; letter-spacing: 0; }
+.metodo-hero { min-height: 500px; }
+.metodo-hero-shade { background: var(--hero-shade); }
+@media (max-width: 639px) {
+  .metodo-hero { min-height: 580px; }
+  .metodo-hero-shade { background: linear-gradient(90deg, oklch(0.12 0.012 155 / 0.92), oklch(0.12 0.012 155 / 0.62)), linear-gradient(0deg, var(--background), transparent 75%); }
+}

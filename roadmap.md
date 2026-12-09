@@ -9,3 +9,7 @@
 - [x] Test the complete Brazilian funnel on desktop and mobile, including price conversion and UTM preservation.
 
 - [ ] Publish the site and register the Cakto webhook at /api/public/cakto-webhook (waits on user).
+- [x] Move the existing root quiz to /quiz without changing /quiz/br.
+- [x] Create the Método FF homepage with six progressively richer plans at the BR recharge prices.
+- [x] Verify homepage, quiz and package navigation on desktop and mobile.
+- [ ] Enable educational guide sales and delivery (waits on user-provided guide files; current recharge checkout remains unchanged).

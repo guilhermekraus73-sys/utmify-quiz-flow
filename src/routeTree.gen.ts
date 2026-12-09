@@ -21,6 +21,7 @@ import { Route as Game3RouteImport } from './routes/game3'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as IdPlayerEnRouteImport } from './routes/id-player-en'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as QuizEnRouteImport } from './routes/quiz-en'
 import { Route as Quiz2RouteImport } from './routes/quiz2'
 import { Route as Quiz3RouteImport } from './routes/quiz3'
@@ -30,6 +31,7 @@ import { Route as RoletaRouteImport } from './routes/roleta'
 import { Route as RoletaGirarRouteImport } from './routes/roleta-girar'
 import { Route as BrIdplayerRouteImport } from './routes/br/idplayer'
 import { Route as BrRechargeRouteImport } from './routes/br/recharge'
+import { Route as QuizIndexRouteImport } from './routes/quiz.index'
 import { Route as QuizBrRouteImport } from './routes/quiz/br'
 import { Route as ApiPublicCaktoWebhookRouteImport } from './routes/api/public/cakto-webhook'
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
@@ -97,6 +99,11 @@ const ObrigadoRoute = ObrigadoRouteImport.update({
   path: '/obrigado',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuizEnRoute = QuizEnRouteImport.update({
   id: '/quiz-en',
   path: '/quiz-en',
@@ -142,10 +149,15 @@ const BrRechargeRoute = BrRechargeRouteImport.update({
   path: '/br/recharge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuizIndexRoute = QuizIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => QuizRoute,
+} as any)
 const QuizBrRoute = QuizBrRouteImport.update({
-  id: '/quiz/br',
-  path: '/quiz/br',
-  getParentRoute: () => rootRouteImport,
+  id: '/br',
+  path: '/br',
+  getParentRoute: () => QuizRoute,
 } as any)
 const ApiPublicCaktoWebhookRoute = ApiPublicCaktoWebhookRouteImport.update({
   id: '/api/public/cakto-webhook',
@@ -189,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
   '/obrigado': typeof ObrigadoRoute
+  '/quiz': typeof QuizRouteWithChildren
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
   '/quiz3': typeof Quiz3Route
@@ -199,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/br/idplayer': typeof BrIdplayerRoute
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
+  '/quiz/': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
@@ -228,6 +242,7 @@ export interface FileRoutesByTo {
   '/br/idplayer': typeof BrIdplayerRoute
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
+  '/quiz': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
@@ -248,6 +263,7 @@ export interface FileRoutesById {
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
   '/obrigado': typeof ObrigadoRoute
+  '/quiz': typeof QuizRouteWithChildren
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
   '/quiz3': typeof Quiz3Route
@@ -258,6 +274,7 @@ export interface FileRoutesById {
   '/br/idplayer': typeof BrIdplayerRoute
   '/br/recharge': typeof BrRechargeRoute
   '/quiz/br': typeof QuizBrRoute
+  '/quiz/': typeof QuizIndexRoute
   '/api/public/cakto-webhook': typeof ApiPublicCaktoWebhookRoute
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
@@ -279,6 +296,7 @@ export interface FileRouteTypes {
     | '/id-player'
     | '/id-player-en'
     | '/obrigado'
+    | '/quiz'
     | '/quiz-en'
     | '/quiz2'
     | '/quiz3'
@@ -289,6 +307,7 @@ export interface FileRouteTypes {
     | '/br/idplayer'
     | '/br/recharge'
     | '/quiz/br'
+    | '/quiz/'
     | '/api/public/cakto-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
@@ -318,6 +337,7 @@ export interface FileRouteTypes {
     | '/br/idplayer'
     | '/br/recharge'
     | '/quiz/br'
+    | '/quiz'
     | '/api/public/cakto-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
@@ -337,6 +357,7 @@ export interface FileRouteTypes {
     | '/id-player'
     | '/id-player-en'
     | '/obrigado'
+    | '/quiz'
     | '/quiz-en'
     | '/quiz2'
     | '/quiz3'
@@ -347,6 +368,7 @@ export interface FileRouteTypes {
     | '/br/idplayer'
     | '/br/recharge'
     | '/quiz/br'
+    | '/quiz/'
     | '/api/public/cakto-webhook'
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
@@ -367,6 +389,7 @@ export interface RootRouteChildren {
   IdPlayerRoute: typeof IdPlayerRoute
   IdPlayerEnRoute: typeof IdPlayerEnRoute
   ObrigadoRoute: typeof ObrigadoRoute
+  QuizRoute: typeof QuizRouteWithChildren
   QuizEnRoute: typeof QuizEnRoute
   Quiz2Route: typeof Quiz2Route
   Quiz3Route: typeof Quiz3Route
@@ -376,7 +399,6 @@ export interface RootRouteChildren {
   RoletaGirarRoute: typeof RoletaGirarRoute
   BrIdplayerRoute: typeof BrIdplayerRoute
   BrRechargeRoute: typeof BrRechargeRoute
-  QuizBrRoute: typeof QuizBrRoute
   ApiPublicCaktoWebhookRoute: typeof ApiPublicCaktoWebhookRoute
   ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
@@ -470,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ObrigadoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quiz-en': {
       id: '/quiz-en'
       path: '/quiz-en'
@@ -533,12 +562,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrRechargeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quiz/': {
+      id: '/quiz/'
+      path: '/'
+      fullPath: '/quiz/'
+      preLoaderRoute: typeof QuizIndexRouteImport
+      parentRoute: typeof QuizRoute
+    }
     '/quiz/br': {
       id: '/quiz/br'
-      path: '/quiz/br'
+      path: '/br'
       fullPath: '/quiz/br'
       preLoaderRoute: typeof QuizBrRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof QuizRoute
     }
     '/api/public/cakto-webhook': {
       id: '/api/public/cakto-webhook'
@@ -578,6 +614,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface QuizRouteChildren {
+  QuizBrRoute: typeof QuizBrRoute
+  QuizIndexRoute: typeof QuizIndexRoute
+}
+
+const QuizRouteChildren: QuizRouteChildren = {
+  QuizBrRoute: QuizBrRoute,
+  QuizIndexRoute: QuizIndexRoute,
+}
+
+const QuizRouteWithChildren = QuizRoute._addFileChildren(QuizRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckouttRoute: CheckouttRoute,
@@ -591,6 +639,7 @@ const rootRouteChildren: RootRouteChildren = {
   IdPlayerRoute: IdPlayerRoute,
   IdPlayerEnRoute: IdPlayerEnRoute,
   ObrigadoRoute: ObrigadoRoute,
+  QuizRoute: QuizRouteWithChildren,
   QuizEnRoute: QuizEnRoute,
   Quiz2Route: Quiz2Route,
   Quiz3Route: Quiz3Route,
@@ -600,7 +649,6 @@ const rootRouteChildren: RootRouteChildren = {
   RoletaGirarRoute: RoletaGirarRoute,
   BrIdplayerRoute: BrIdplayerRoute,
   BrRechargeRoute: BrRechargeRoute,
-  QuizBrRoute: QuizBrRoute,
   ApiPublicCaktoWebhookRoute: ApiPublicCaktoWebhookRoute,
   ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
