@@ -55,7 +55,7 @@ async function createPayment(input: z.infer<typeof buyerSchema>, method: "pix" |
         body: {
           amount: cents, payment_method: "pix", postback_url: freepayPostbackUrl(), external_ref: row.id,
           customer: { name: input.name, email: input.email, phone: input.phone, document: { type: "cpf", number: input.cpf } },
-          items: [{ title: `Recarga Free Fire - pacote ${pkg.id}`, unit_price: cents, quantity: 1, tangible: false }],
+          items: [{ title: "Metodo FF", unit_price: cents, quantity: 1, tangible: false }],
           pix: { expires_in_days: 1 },
           metadata: { order_id: row.id, checkout_url: "https://utmify-quiz-flow.lovable.app/br/checkout" },
         },
