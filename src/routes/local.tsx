@@ -92,7 +92,7 @@ function LocalCheckout() {
           })}
         </ol>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <section className="rounded-3xl bg-white p-6 shadow-xl shadow-neutral-200/60 sm:p-8">
             {step === 1 && (
               <form onSubmit={(e) => { e.preventDefault(); if (validData) setStep(2); }}>
@@ -181,7 +181,7 @@ function LocalCheckout() {
             )}
           </section>
 
-          <aside className="order-first h-fit lg:order-none rounded-3xl bg-white p-6 shadow-xl shadow-neutral-200/60 sm:p-8">
+          <aside className="order-first h-fit md:order-none rounded-3xl bg-white p-6 shadow-xl shadow-neutral-200/60 sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-2">
               <h2 className="text-2xl font-extrabold">Resumen del pedido</h2>
               <span className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1.5 text-sm font-semibold text-green-700"><Lock className="h-3.5 w-3.5" /> Conexión segura</span>
