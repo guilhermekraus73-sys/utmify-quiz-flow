@@ -6,7 +6,7 @@ import { Check, ChevronLeft, Info, Lock, ArrowRight } from "lucide-react";
 import { getXpagPrices, createLocalPayment, getLocalOrderStatus } from "@/lib/local-payment.functions";
 import { getUtms } from "@/lib/utm";
 import { formatLocalPrice } from "@/lib/local-currency";
-import { localMethods, isLocalMethod, type LocalMethodId } from "@/lib/local-methods";
+import { localCheckoutMethods, localMethods, isLocalMethod, type LocalMethodId } from "@/lib/local-methods";
 import { rechargePackage, rechargePackages, type RechargeKey } from "@/lib/recharge-packages";
 import diamondPack from "@/assets/diamond-pack.png.asset.json";
 import { MethodLogo } from "@/components/local/MethodLogo";
@@ -63,7 +63,7 @@ function LocalCheckout() {
   async function pay() {
     setBusy(true); setPayError("");
     try {
-      const r = await createPay({ data: { key, method, name, email, ...(method === "cl" ? { document: doc.trim() } : {}), utms: getUtms() as Record<string, string> } });
+      const r = await createPay({ data: { key, method, name, email, ...(selected.needsDocument ? { document: doc.trim() } : {}), utms: getUtms() as Record<string, string> } });
       if (!r.ok) { setPayError(r.error); return; }
       setOrder({ id: r.orderId, total: formatLocalPrice(r.amount, r.currency), ins: r.instructions }); setStatus("pending"); setStep(3);
     } catch { setPayError("No se pudo generar el pago. Intenta de nuevo."); }
@@ -71,7 +71,7 @@ function LocalCheckout() {
   }
   const copy = (label: string, v: string | number | undefined) => { if (v === undefined) return; void navigator.clipboard?.writeText(String(v)); setCopied(label); };
 
-  const selected = localMethods.find((m) => m.id === method)!;
+  const selected = localCheckoutMethods.find((m) => m.id === method)!;
   const usd = `US$ ${pack.priceUsd.toFixed(2)}`;
   const total = order?.total ?? prices[method] ?? usd;
   const validData = name.trim().length >= 3 && /^\S+@\S+\.\S+$/.test(email);
@@ -116,27 +116,27 @@ function LocalCheckout() {
                   <button type="button" onClick={() => setStep(1)} className="flex items-center gap-1 text-sm font-semibold text-neutral-600"><ChevronLeft className="h-4 w-4" /> Volver a los datos</button>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {localMethods.map((m) => {
+                  {localCheckoutMethods.map((m) => {
                     const on = m.id === method;
                     return (
                       <button key={m.id} type="button" onClick={() => setMethod(m.id)} aria-pressed={on} className={`relative flex min-h-40 flex-col items-center justify-center gap-3 rounded-2xl border-2 p-4 text-center ${on ? "border-black bg-white ring-4 ring-neutral-200" : "border-neutral-200 bg-neutral-50"}`}>
                         {on && <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-black text-white"><Check className="h-3 w-3" /></span>}
                         <MethodLogo id={m.id} />
-                        <span className="text-sm font-bold">{m.name} · {m.flag} {m.currency}</span>
+                        <span className="text-sm font-bold">{m.name}</span>
                         <span className={`text-sm font-semibold ${on ? "" : "text-neutral-400"}`}>{prices[m.id] ?? "…"}</span>
                       </button>
                     );
                   })}
                 </div>
                 <p className="mt-6 flex gap-3 rounded-2xl bg-neutral-50 p-4 text-sm text-neutral-700"><Info className="h-5 w-5 shrink-0 text-neutral-400" />{selected.hint}</p>
-                {method === "cl" && (
+                {selected.needsDocument && (
                   <div className="mt-5">
                     <label className="mb-2 block text-sm font-semibold" htmlFor="local-rut">RUT <span className="text-red-500">*</span></label>
                     <input id="local-rut" value={doc} onChange={(e) => setDoc(e.target.value)} placeholder="12345678-5" className="w-full rounded-2xl border border-neutral-200 bg-neutral-50 px-5 py-4 outline-hidden focus:border-black" />
                   </div>
                 )}
                 {payError && <p role="alert" className="mt-4 rounded-2xl bg-red-50 p-4 text-sm font-semibold text-red-700">{payError}</p>}
-                <button type="button" onClick={() => void pay()} disabled={busy || !prices[method] || (method === "cl" && !/^\d{7,8}-[\dkK]$/.test(doc.trim()))} className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-black py-5 text-lg font-bold text-white disabled:opacity-40"><Lock className="h-5 w-5" /> {busy ? "Generando pago…" : `Pagar ${total}`}</button>
+                <button type="button" onClick={() => void pay()} disabled={busy || !prices[method] || (selected.needsDocument && !/^\d{7,8}-[\dkK]$/.test(doc.trim()))} className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-black py-5 text-lg font-bold text-white disabled:opacity-40"><Lock className="h-5 w-5" /> {busy ? "Generando pago…" : `Pagar ${total}`}</button>
               </div>
             )}
 
@@ -155,7 +155,7 @@ function LocalCheckout() {
                     <div className="mt-6 space-y-3">
                       {order.ins["checkout_url"] ? (
                         <a href={String(order.ins["checkout_url"])} target="_blank" rel="noreferrer" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-black py-5 text-lg font-bold text-white">Ir a pagar <ArrowRight className="h-5 w-5" /></a>
-                      ) : method === "cl" ? (
+                      ) : selected.needsDocument ? (
                         <p className="text-center text-neutral-600">Preparando el enlace de pago…</p>
                       ) : null}
                       {order.ins["barcode"] && <img src={String(order.ins["barcode"])} alt="Código de barras OXXO" className="mx-auto max-h-32 bg-white" />}

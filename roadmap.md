@@ -18,3 +18,4 @@
 - [x] Replace FreePay keys and confirm that a real Pix can be generated.
 - [ ] Diagnose the paid FreePay Pix still pending in Utmify, reconcile the real order and verify the confirmation path.
 - [x] Integrate XPag API for /local non-card methods.
+- [x] Show every payment rail as its own card in /local (Chile split into transferencia, tarjeta, billetera) while /recharge keeps the grouped cards.

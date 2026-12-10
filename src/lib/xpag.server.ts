@@ -1,5 +1,5 @@
 // Server-only XPag client (OXXO, SPEI, Chile, SEPA and USD transfer for /local). Never import from components.
-import { localMethods, type LocalMethodId } from "./local-methods";
+import { localMethodById, localMethods, type LocalMethodId } from "./local-methods";
 import { convertPackage, currencyScale } from "./local-currency";
 import type { RechargeKey } from "./recharge-packages";
 
@@ -45,7 +45,7 @@ async function usdRates() {
 
 /** Price the server charges for a package in the method's currency (major units). */
 export async function xpagPrice(key: RechargeKey, methodId: LocalMethodId) {
-  const m = localMethods.find((x) => x.id === methodId)!;
+  const m = localMethodById(methodId) ?? localMethods.find((x) => x.id === methodId)!;
   const rate = m.currency === "USD" ? 1 : (await usdRates())[m.currency] ?? 0;
   const { amount } = convertPackage(key, m.currency, rate);
   return { currency: m.currency, amount: amount / currencyScale(m.currency), minor: amount };

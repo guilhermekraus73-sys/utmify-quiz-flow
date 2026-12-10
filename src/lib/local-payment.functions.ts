@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { localCheckoutMethods, type LocalMethodId } from "./local-methods";
+
 const keys = z.enum(["9", "15", "19", "25", "29", "35"]);
-const methods = z.enum(["oxxo", "spei", "cl", "sepa", "usd"]);
+const methods = z.enum(localCheckoutMethods.map((m) => m.id) as [LocalMethodId, ...LocalMethodId[]]);
 
 export const getXpagPrices = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ key: keys }).parse(d))
@@ -26,7 +28,8 @@ export const createLocalPayment = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { xpag, xpagPrice, xpagWebhookUrl, instructionsOf } = await import("./xpag.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    if (data.method === "cl" && !/^\d{7,8}-[\dkK]$/.test(data.document ?? "")) return { ok: false as const, error: "Ingresa tu RUT con guion, por ejemplo 12345678-5." };
+    const method = localCheckoutMethods.find((m) => m.id === data.method)!;
+    if (method.needsDocument && !/^\d{7,8}-[\dkK]$/.test(data.document ?? "")) return { ok: false as const, error: "Ingresa tu RUT con guion, por ejemplo 12345678-5." };
     let price;
     try { price = await xpagPrice(data.key, data.method); } catch { return { ok: false as const, error: "No se pudo calcular el precio. Intenta de nuevo." }; }
     const { data: order, error } = await supabaseAdmin.from("local_orders").insert({
@@ -39,7 +42,8 @@ export const createLocalPayment = createServerFn({ method: "POST" })
       description: "Recarga Free Fire", external_id: order.id, webhook_url: xpagWebhookUrl(),
     };
     if (data.method === "oxxo") { body["method"] = "OXXO"; body["generateCheckout"] = false; body["payerData"] = { name: data.name, email: data.email }; }
-    if (data.method === "cl") { body["method"] = "BANK_TRANSFER"; body["document"] = data.document; body["document_type"] = "RUT"; }
+    if (method.needsDocument) { body["document"] = data.document; body["document_type"] = "RUT"; }
+    if (method.xpag && data.method !== "oxxo") body["method"] = method.xpag;
     try {
       const r = await xpag<Record<string, unknown>>("/cashin", { method: "POST", body });
       const rn = String(r["request_number"] ?? r["transaction_id"] ?? "");

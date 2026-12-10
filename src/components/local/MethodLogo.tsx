@@ -39,6 +39,12 @@ export function MethodLogo({ id, size = "md" }: { id: LocalMethodId | "card"; si
   if (id === "cl") return (
     <svg viewBox="0 0 48 48" className={round} aria-label="Banco"><rect width="48" height="48" rx="9" fill="#2341a8" /><path d="M24 10 L37 17 H11 Z M13 19 h22 v2 H13z M14 23 h3 v10 h-3z M20.5 23 h3 v10 h-3z M27 23 h3 v10 h-3z M33 23 h1.5 v10 H33z M31 23 h3 v10 h-3z M12 35 h24 v3 H12z" fill="#fff" /></svg>
   );
+  if (id === "cl_card") return (
+    <svg viewBox="0 0 48 48" className={round} aria-label="Tarjeta"><rect width="48" height="48" rx="9" fill="#c8102e" /><path d="M9 16 h30 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 H9 a3 3 0 0 1 -3 -3 V19 a3 3 0 0 1 3 -3 z" fill="#fff" /><rect x="6" y="19" width="36" height="5" fill="#c8102e" /><rect x="11" y="29" width="10" height="3" rx="1.5" fill="#c8102e" /><rect x="24" y="29" width="6" height="3" rx="1.5" fill="#c8102e" /></svg>
+  );
+  if (id === "cl_wallet") return (
+    <svg viewBox="0 0 48 48" className={round} aria-label="Billetera"><rect width="48" height="48" rx="9" fill="#2341a8" /><path d="M10 15 h22 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H10 a3 3 0 0 1 -3 -3 V18 a3 3 0 0 1 3 -3 z" fill="#fff" /><path d="M30 21 h11 v8 h-11 a4 4 0 0 1 0 -8 z" fill="#2341a8" /><circle cx="34" cy="25" r="1.7" fill="#fff" /></svg>
+  );
   if (id === "sepa") return (
     <svg viewBox="0 0 48 48" className={round} aria-label="Euro"><circle cx="24" cy="24" r="24" fill="#003399" /><Stars /></svg>
   );
