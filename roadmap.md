@@ -17,4 +17,4 @@
 - [x] Move BR Pix to FreePay (cards stay on Cakto) and send /br/recharge packages back to the own checkout.
 - [x] Replace FreePay keys and confirm that a real Pix can be generated.
 - [ ] Diagnose the paid FreePay Pix still pending in Utmify, reconcile the real order and verify the confirmation path.
-- Integrate XPag API for /local non-card methods (docs: https://xpag.global/docs)
+- [x] Integrate XPag API for /local non-card methods.
