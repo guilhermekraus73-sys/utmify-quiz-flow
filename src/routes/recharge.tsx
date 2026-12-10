@@ -197,11 +197,11 @@ function Recharge() {
               <button
                 key={method.id}
                 onClick={() => setSelectedPayment(method.id)}
-                className={"payment-card flex flex-col items-center justify-center gap-2 min-h-[84px] text-center " + (selectedPayment === method.id ? "selected" : "")}
+                className={"payment-card flex flex-col items-center justify-center gap-2 min-h-[112px] text-center px-2 py-4 " + (selectedPayment === method.id ? "selected" : "")}
               >
                 <span className="promo-badge">PROMO</span>
-                <MethodLogo id={method.id === "credit" ? "card" : (method.id as never)} size="sm" />
-                <span className="text-[11px] font-medium text-foreground">{method.name}</span>
+                <MethodLogo id={method.id === "credit" ? "card" : (method.id as never)} />
+                <span className="text-xs font-semibold leading-tight text-foreground">{method.name}</span>
               </button>
             ))}
           </div>
