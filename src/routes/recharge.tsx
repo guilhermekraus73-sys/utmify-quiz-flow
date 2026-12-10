@@ -4,19 +4,14 @@ import React, { useEffect, useState } from "react";
 import { useUtmifyHotmartPixel } from "@/hooks/useUtmifyHotmartPixel";
 import { trackFunnel } from "@/hooks/useFunnelTracking";
 import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
+import { localMethods } from "@/lib/local-methods";
+import { MethodLogo } from "@/components/local/MethodLogo";
 
 import membershipsBanner from "@/assets/memberships-banner.png.asset.json";
 import garenaLogo from "@/assets/garena-logo.png";
 import freefireIcon from "@/assets/freefire-character.png";
 import freefireBanner from "@/assets/freefire-banner.png";
 import diamondIcon from "@/assets/diamond-icon.png";
-import paymentNequi from "@/assets/payment-nequi.png";
-import paymentYape from "@/assets/payment-yape.png";
-import paymentMercadopago from "@/assets/payment-mercadopago.png";
-import paymentEfecty from "@/assets/payment-efecty.svg";
-import paymentBancolombia from "@/assets/payment-bancolombia.png";
-import paymentPaypal from "@/assets/payment-paypal.png";
-import paymentPse from "@/assets/payment-pse.png";
 
 export const Route = createFileRoute("/recharge")({
   head: () => ({
@@ -55,23 +50,7 @@ const packages: Package[] = [
   { id: 6, diamonds: 56000, price: 35.0, bonus: 11200, paymentUrl: "https://qqs5hg-h4.myshopify.com/cart/49462223339617:1?channel=buy_button" },
 ];
 
-type PaymentMethod = {
-  id: string;
-  name: string;
-  type?: string;
-  logo?: string;
-  logos?: string[];
-};
-
-const paymentMethods: PaymentMethod[] = [
-  { id: "credit", name: "Crédito / Débito", type: "cards" },
-  { id: "nequi", name: "NEQUI", logo: paymentNequi },
-  { id: "yape", name: "Yape", logo: paymentYape },
-  { id: "mercadopago", name: "MercadoPago", logo: paymentMercadopago },
-  { id: "efecty", name: "Efecty Bancolombia", logos: [paymentEfecty, paymentBancolombia] },
-  { id: "paypal", name: "PayPal", logo: paymentPaypal },
-  { id: "pse", name: "PSE", logo: paymentPse },
-];
+const packageKeys = ["9", "15", "19", "25", "29", "35"] as const;
 
 function Recharge() {
   const [selectedPackage, setSelectedPackage] = useState<number | null>(null);
@@ -90,7 +69,13 @@ function Recharge() {
     });
   }, []);
 
-  const buildCheckoutUrl = (pkg: Package): string => appendUtmsToUrl(pkg.paymentUrl);
+  const buildCheckoutUrl = (pkg: Package): string => {
+    if (selectedPayment === "credit") return appendUtmsToUrl(pkg.paymentUrl);
+    const q = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+    q.set("p", packageKeys[pkg.id - 1] ?? "9");
+    q.set("m", selectedPayment);
+    return `/local?${q.toString()}`;
+  };
 
   const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!selectedPackage || !selectedPayment) {
@@ -207,47 +192,16 @@ function Recharge() {
             <span className="font-semibold text-foreground">Método de pago</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
-            {paymentMethods.map((method) => (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[{ id: "credit", name: "Crédito / Débito" }, ...localMethods.map((m) => ({ id: m.id, name: `${m.name} · ${m.flag} ${m.currency}` }))].map((method) => (
               <button
                 key={method.id}
                 onClick={() => setSelectedPayment(method.id)}
-                className={
-                  "payment-card flex flex-col items-center justify-center min-h-[70px] text-center " +
-                  (selectedPayment === method.id ? "selected" : "")
-                }
+                className={"payment-card flex flex-col items-center justify-center gap-2 min-h-[84px] text-center " + (selectedPayment === method.id ? "selected" : "")}
               >
                 <span className="promo-badge">PROMO</span>
-
-                {method.type === "cards" && (
-                  <>
-                    <span className="text-[10px] font-medium text-foreground mb-1">{method.name}</span>
-                    <div className="flex gap-1">
-                      <span className="text-[8px] px-1 bg-muted rounded">ELO</span>
-                      <span className="text-[8px] px-1 bg-muted rounded">VISA</span>
-                      <span className="text-[8px] px-1 bg-muted rounded">MC</span>
-                      <span className="text-[8px] px-1 bg-muted rounded">AMEX</span>
-                    </div>
-                  </>
-                )}
-
-                {method.logo && (
-                  <>
-                    <img src={method.logo} alt={method.name} className="h-10 mb-1 object-contain max-w-[60px]" />
-                    <span className="text-[10px] text-muted-foreground">{method.name}</span>
-                  </>
-                )}
-
-                {method.logos && (
-                  <>
-                    <div className="flex gap-1 mb-1">
-                      {method.logos.map((logo, idx) => (
-                        <img key={idx} src={logo} alt="" className="h-8 object-contain max-w-[45px]" />
-                      ))}
-                    </div>
-                    <span className="text-[10px] text-muted-foreground">{method.name}</span>
-                  </>
-                )}
+                <MethodLogo id={method.id === "credit" ? "card" : (method.id as never)} size="sm" />
+                <span className="text-[11px] font-medium text-foreground">{method.name}</span>
               </button>
             ))}
           </div>

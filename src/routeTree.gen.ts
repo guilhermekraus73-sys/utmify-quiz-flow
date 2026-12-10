@@ -20,6 +20,7 @@ import { Route as Game2RouteImport } from './routes/game2'
 import { Route as Game3RouteImport } from './routes/game3'
 import { Route as IdPlayerRouteImport } from './routes/id-player'
 import { Route as IdPlayerEnRouteImport } from './routes/id-player-en'
+import { Route as LocalRouteImport } from './routes/local'
 import { Route as ObrigadoRouteImport } from './routes/obrigado'
 import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as QuizEnRouteImport } from './routes/quiz-en'
@@ -93,6 +94,11 @@ const IdPlayerRoute = IdPlayerRouteImport.update({
 const IdPlayerEnRoute = IdPlayerEnRouteImport.update({
   id: '/id-player-en',
   path: '/id-player-en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalRoute = LocalRouteImport.update({
+  id: '/local',
+  path: '/local',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ObrigadoRoute = ObrigadoRouteImport.update({
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/local': typeof LocalRoute
   '/obrigado': typeof ObrigadoRoute
   '/quiz': typeof QuizRouteWithChildren
   '/quiz-en': typeof QuizEnRoute
@@ -238,6 +245,7 @@ export interface FileRoutesByTo {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/local': typeof LocalRoute
   '/obrigado': typeof ObrigadoRoute
   '/quiz-en': typeof QuizEnRoute
   '/quiz2': typeof Quiz2Route
@@ -270,6 +278,7 @@ export interface FileRoutesById {
   '/game3': typeof Game3Route
   '/id-player': typeof IdPlayerRoute
   '/id-player-en': typeof IdPlayerEnRoute
+  '/local': typeof LocalRoute
   '/obrigado': typeof ObrigadoRoute
   '/quiz': typeof QuizRouteWithChildren
   '/quiz-en': typeof QuizEnRoute
@@ -304,6 +313,7 @@ export interface FileRouteTypes {
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/local'
     | '/obrigado'
     | '/quiz'
     | '/quiz-en'
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/local'
     | '/obrigado'
     | '/quiz-en'
     | '/quiz2'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/game3'
     | '/id-player'
     | '/id-player-en'
+    | '/local'
     | '/obrigado'
     | '/quiz'
     | '/quiz-en'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   Game3Route: typeof Game3Route
   IdPlayerRoute: typeof IdPlayerRoute
   IdPlayerEnRoute: typeof IdPlayerEnRoute
+  LocalRoute: typeof LocalRoute
   ObrigadoRoute: typeof ObrigadoRoute
   QuizRoute: typeof QuizRouteWithChildren
   QuizEnRoute: typeof QuizEnRoute
@@ -496,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/id-player-en'
       fullPath: '/id-player-en'
       preLoaderRoute: typeof IdPlayerEnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/local': {
+      id: '/local'
+      path: '/local'
+      fullPath: '/local'
+      preLoaderRoute: typeof LocalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/obrigado': {
@@ -658,6 +678,7 @@ const rootRouteChildren: RootRouteChildren = {
   Game3Route: Game3Route,
   IdPlayerRoute: IdPlayerRoute,
   IdPlayerEnRoute: IdPlayerEnRoute,
+  LocalRoute: LocalRoute,
   ObrigadoRoute: ObrigadoRoute,
   QuizRoute: QuizRouteWithChildren,
   QuizEnRoute: QuizEnRoute,
