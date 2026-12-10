@@ -18,3 +18,4 @@
 - Keep the legacy root quiz in quiz.index.tsx under an Outlet-only quiz.tsx layout so /quiz and /quiz/br both render independently.
 - The Método FF homepage uses BR recharge prices from br-recharge through metodo-ff; isolate its theme under .metodo-page to preserve checkout styling.
 - Método FF plan buttons open the matching Kirvano checkout directly; never route educational guide purchases into the diamond recharge checkout.
+- /local non-card methods pay through XPag (src/lib/xpag.server.ts, local-payment.functions.ts, /api/public/xpag-webhook); orders live in local_orders, priced on the server from USD package values, and are marked paid only after re-reading the charge at XPag. Why: webhook is HMAC-signed but the consult is the source of truth.

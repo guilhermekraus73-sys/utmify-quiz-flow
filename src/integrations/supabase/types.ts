@@ -81,6 +81,64 @@ export type Database = {
         }
         Relationships: []
       }
+      local_orders: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          customer_document: string | null
+          customer_email: string
+          customer_name: string
+          failure_reason: string | null
+          id: string
+          instructions: Json | null
+          method: string
+          package_key: string
+          paid_at: string | null
+          status: string
+          updated_at: string
+          utms: Json | null
+          xpag_request_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          customer_document?: string | null
+          customer_email: string
+          customer_name: string
+          failure_reason?: string | null
+          id?: string
+          instructions?: Json | null
+          method: string
+          package_key: string
+          paid_at?: string | null
+          status?: string
+          updated_at?: string
+          utms?: Json | null
+          xpag_request_number?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          customer_document?: string | null
+          customer_email?: string
+          customer_name?: string
+          failure_reason?: string | null
+          id?: string
+          instructions?: Json | null
+          method?: string
+          package_key?: string
+          paid_at?: string | null
+          status?: string
+          updated_at?: string
+          utms?: Json | null
+          xpag_request_number?: string | null
+        }
+        Relationships: []
+      }
       payment_attempts: {
         Row: {
           attempt_type: string

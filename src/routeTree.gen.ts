@@ -39,6 +39,7 @@ import { Route as ApiPublicFreepayWebhookRouteImport } from './routes/api/public
 import { Route as ApiPublicMercadopagoWebhookRouteImport } from './routes/api/public/mercadopago-webhook'
 import { Route as ApiPublicProcessCardPaymentRouteImport } from './routes/api/public/process-card-payment'
 import { Route as ApiPublicRegisterUtmifySaleRouteImport } from './routes/api/public/register-utmify-sale'
+import { Route as ApiPublicXpagWebhookRouteImport } from './routes/api/public/xpag-webhook'
 import { Route as BrCheckoutPacoteRouteImport } from './routes/br/checkout/$pacote'
 
 const IndexRoute = IndexRouteImport.update({
@@ -194,6 +195,11 @@ const ApiPublicRegisterUtmifySaleRoute =
     path: '/api/public/register-utmify-sale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicXpagWebhookRoute = ApiPublicXpagWebhookRouteImport.update({
+  id: '/api/public/xpag-webhook',
+  path: '/api/public/xpag-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BrCheckoutPacoteRoute = BrCheckoutPacoteRouteImport.update({
   id: '/br/checkout/$pacote',
   path: '/br/checkout/$pacote',
@@ -231,6 +237,7 @@ export interface FileRoutesByFullPath {
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/api/public/xpag-webhook': typeof ApiPublicXpagWebhookRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRoutesByTo {
@@ -263,6 +270,7 @@ export interface FileRoutesByTo {
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/api/public/xpag-webhook': typeof ApiPublicXpagWebhookRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRoutesById {
@@ -297,6 +305,7 @@ export interface FileRoutesById {
   '/api/public/mercadopago-webhook': typeof ApiPublicMercadopagoWebhookRoute
   '/api/public/process-card-payment': typeof ApiPublicProcessCardPaymentRoute
   '/api/public/register-utmify-sale': typeof ApiPublicRegisterUtmifySaleRoute
+  '/api/public/xpag-webhook': typeof ApiPublicXpagWebhookRoute
   '/br/checkout/$pacote': typeof BrCheckoutPacoteRoute
 }
 export interface FileRouteTypes {
@@ -332,6 +341,7 @@ export interface FileRouteTypes {
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/api/public/xpag-webhook'
     | '/br/checkout/$pacote'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -364,6 +374,7 @@ export interface FileRouteTypes {
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/api/public/xpag-webhook'
     | '/br/checkout/$pacote'
   id:
     | '__root__'
@@ -397,6 +408,7 @@ export interface FileRouteTypes {
     | '/api/public/mercadopago-webhook'
     | '/api/public/process-card-payment'
     | '/api/public/register-utmify-sale'
+    | '/api/public/xpag-webhook'
     | '/br/checkout/$pacote'
   fileRoutesById: FileRoutesById
 }
@@ -429,6 +441,7 @@ export interface RootRouteChildren {
   ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
   ApiPublicProcessCardPaymentRoute: typeof ApiPublicProcessCardPaymentRoute
   ApiPublicRegisterUtmifySaleRoute: typeof ApiPublicRegisterUtmifySaleRoute
+  ApiPublicXpagWebhookRoute: typeof ApiPublicXpagWebhookRoute
   BrCheckoutPacoteRoute: typeof BrCheckoutPacoteRoute
 }
 
@@ -644,6 +657,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRegisterUtmifySaleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/xpag-webhook': {
+      id: '/api/public/xpag-webhook'
+      path: '/api/public/xpag-webhook'
+      fullPath: '/api/public/xpag-webhook'
+      preLoaderRoute: typeof ApiPublicXpagWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/br/checkout/$pacote': {
       id: '/br/checkout/$pacote'
       path: '/br/checkout/$pacote'
@@ -695,6 +715,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
   ApiPublicProcessCardPaymentRoute: ApiPublicProcessCardPaymentRoute,
   ApiPublicRegisterUtmifySaleRoute: ApiPublicRegisterUtmifySaleRoute,
+  ApiPublicXpagWebhookRoute: ApiPublicXpagWebhookRoute,
   BrCheckoutPacoteRoute: BrCheckoutPacoteRoute,
 }
 export const routeTree = rootRouteImport
