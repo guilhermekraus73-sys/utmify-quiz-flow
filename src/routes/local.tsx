@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { Check, ChevronLeft, Info, Lock, Package, ArrowRight } from "lucide-react";
+import { Check, ChevronLeft, Info, Lock, ArrowRight } from "lucide-react";
 
 import { getXpagPrices, createLocalPayment, getLocalOrderStatus } from "@/lib/local-payment.functions";
 import { getUtms } from "@/lib/utm";
 import { formatLocalPrice } from "@/lib/local-currency";
 import { localMethods, isLocalMethod, type LocalMethodId } from "@/lib/local-methods";
 import { rechargePackage, rechargePackages, type RechargeKey } from "@/lib/recharge-packages";
+import diamondPack from "@/assets/diamond-pack.png.asset.json";
 import { MethodLogo } from "@/components/local/MethodLogo";
 
 type Search = { p?: string; m?: string };
@@ -180,13 +181,13 @@ function LocalCheckout() {
             )}
           </section>
 
-          <aside className="h-fit rounded-3xl bg-white p-6 shadow-xl shadow-neutral-200/60 sm:p-8">
+          <aside className="order-first h-fit lg:order-none rounded-3xl bg-white p-6 shadow-xl shadow-neutral-200/60 sm:p-8">
             <div className="mb-6 flex items-center justify-between gap-2">
               <h2 className="text-2xl font-extrabold">Resumen del pedido</h2>
               <span className="flex items-center gap-1 rounded-full bg-green-50 px-3 py-1.5 text-sm font-semibold text-green-700"><Lock className="h-3.5 w-3.5" /> Conexión segura</span>
             </div>
             <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-b border-neutral-200 pb-6">
-              <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50"><Package className="h-6 w-6 text-neutral-400" /></span>
+              <img src={diamondPack.url} alt="Diamantes Free Fire" width={64} height={64} className="h-16 w-16 rounded-2xl object-cover" />
               <div className="min-w-0"><p className="font-bold">{pack.diamonds} Diamantes</p><p className="text-sm text-neutral-500">+ {pack.bonus} de bonus · Free Fire</p></div>
               <p className="font-bold">{total}</p>
             </div>
