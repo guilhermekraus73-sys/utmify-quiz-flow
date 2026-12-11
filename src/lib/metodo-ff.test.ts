@@ -2,7 +2,7 @@ import { test } from "node:test";
 import { deepStrictEqual, strictEqual, ok } from "node:assert/strict";
 import { metodoFfPlans } from "./metodo-ff";
 
-test("Método FF mantém os seis valores da recarga BR", () => {
+test("Método FF mantém os seis valores cobrados na Kirvano", () => {
   deepStrictEqual(metodoFfPlans.map((plan) => plan.priceBrl), [39.9, 79.9, 109.9, 129.9, 159.9, 189.9]);
 });
 

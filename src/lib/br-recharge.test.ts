@@ -5,9 +5,9 @@ import { brRechargePackages, formatBrl } from "./br-recharge";
 test("os seis pacotes brasileiros usam os preços fixos em real", () => {
   deepStrictEqual(
     brRechargePackages.map((pkg) => pkg.priceBrl),
-    [39.9, 79.9, 109.9, 129.9, 159.9, 189.9],
+    [9.9, 49.9, 79.9, 99, 129.9, 159.9],
   );
-  strictEqual(formatBrl(brRechargePackages[0]!.priceBrl).replace(/\s/g, " "), "R$ 39,90");
+  strictEqual(formatBrl(brRechargePackages[0]!.priceBrl).replace(/\s/g, " "), "R$ 9,90");
 });
 
 test("cada pacote brasileiro abre o checkout Kirvano do seu valor", () => {
