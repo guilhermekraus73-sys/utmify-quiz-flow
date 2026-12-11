@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowDown, ArrowUpRight, BookOpen, Check, Crosshair, Diamond, Layers3, ShieldCheck, Swords, Trophy, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { metodoFfPlans } from "@/lib/metodo-ff";
 import { formatBrl } from "@/lib/br-recharge";
-import { appendUtmsToUrl, captureUtms } from "@/lib/utm";
+import { captureUtms } from "@/lib/utm";
 import battleImage from "@/assets/quiz/q1-battle-royale.jpg";
 import skinsImage from "@/assets/quiz/q9-skins.jpg";
 import ranksImage from "@/assets/quiz/q7-ranks.jpg";
@@ -23,8 +23,9 @@ export const Route = createFileRoute("/")({
 
 function MetodoFf() {
   useEffect(() => { document.documentElement.lang = "pt-BR"; captureUtms(); }, []);
+  const navigate = useNavigate();
   const openPlanCheckout = (plan: (typeof metodoFfPlans)[number]) => {
-    window.location.assign(appendUtmsToUrl(plan.paymentUrl));
+    void navigate({ to: "/br/checkout/$pacote", params: { pacote: String(plan.id) } });
   };
   const showPlans = () => document.getElementById("planos")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
 

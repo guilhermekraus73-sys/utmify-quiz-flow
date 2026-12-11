@@ -9,15 +9,10 @@ const levels = [
   { name: "Lenda", subtitle: "A jornada mais completa", benefit: "Estratégias avançadas e plano de treino completo" },
 ];
 
-// Os planos do Método FF são entregues pela Kirvano, que cobra o valor fixo
-// cadastrado em cada checkout. O preço exibido é exatamente esse valor, então
-// ele não acompanha automaticamente os preços de diamante de br-recharge.
-const kirvanPriceBrl = [39.9, 79.9, 109.9, 129.9, 159.9, 189.9];
-
+// Os planos usam o mesmo preço e o mesmo checkout próprio dos pacotes BR.
 export const metodoFfPlans = brRechargePackages.map((pkg, index) => ({
   id: pkg.id,
-  priceBrl: kirvanPriceBrl[index] ?? pkg.priceBrl,
-  paymentUrl: pkg.paymentUrl,
+  priceBrl: pkg.priceBrl,
   name: levels[index]?.name ?? "",
   subtitle: levels[index]?.subtitle ?? "",
   benefits: levels.slice(0, index + 1).map((level) => level.benefit),
