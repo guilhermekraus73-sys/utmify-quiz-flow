@@ -54,7 +54,7 @@ const packageKeys = ["9", "15", "19", "25", "29", "35"] as const;
 
 function Recharge() {
   const [selectedPackage, setSelectedPackage] = useState<number | null>(null);
-  const [selectedPayment, setSelectedPayment] = useState("credit");
+  const [selectedPayment, setSelectedPayment] = useState<string | null>(null);
   useUtmifyHotmartPixel();
 
   useEffect(() => {
@@ -80,7 +80,6 @@ function Recharge() {
   const handleCheckoutClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!selectedPackage || !selectedPayment) {
       e.preventDefault();
-      alert("Por favor, selecciona un paquete de Diamantes.");
       return;
     }
 
@@ -219,9 +218,10 @@ function Recharge() {
         )}
 
         <a
-          href={selectedPack ? buildCheckoutUrl(selectedPack) : "#"}
+          href={selectedPack && selectedPayment ? buildCheckoutUrl(selectedPack) : "#"}
           onClick={handleCheckoutClick}
-          className="go-to-checkout block text-center w-full py-3 rounded-xl font-semibold btn-primary-gradient"
+          aria-disabled={!selectedPack || !selectedPayment}
+          className={"go-to-checkout block text-center w-full py-3 rounded-xl font-semibold " + (selectedPack && selectedPayment ? "btn-primary-gradient" : "bg-neutral-400 text-white/80 cursor-not-allowed pointer-events-none")}
         >
           Continuar
         </a>
