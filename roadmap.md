@@ -19,6 +19,6 @@
 - [ ] Diagnose the paid FreePay Pix still pending in Utmify, reconcile the real order and verify the confirmation path.
 - [x] Integrate XPag API for /local non-card methods.
 - [x] Report /local XPag orders and paid sales to the international Utmify account, with retry state and existing-order reconciliation.
-- [ ] Locate and reconcile the separate XPag charge reported as 183 MXN (waits on its pr_ transaction ID).
+- [x] Locate the separate confirmed XPag charge of 183.15 MXN and register it as paid in the international Utmify account.
 - [x] Show every payment rail as its own card in /local (Chile split into transferencia, tarjeta, billetera) while /recharge keeps the grouped cards.
 - [x] Update the six BR recharge prices to R$9,90 / 49,90 / 79,90 / 99,00 / 129,90 / 159,90 and match the Cakto card offers.
