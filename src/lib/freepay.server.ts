@@ -34,6 +34,12 @@ export function pixCodeOf(pix: Record<string, unknown> | null | undefined): stri
   return Object.values(pix).find((v): v is string => typeof v === "string" && v.startsWith("000201"));
 }
 
+/** FreePay reports amounts in reais on lookup (39.9); also accept cents in case it sends them. */
+export function freepayAmountMatches(orderBrl: number, txAmount: number): boolean {
+  const cents = Math.round(orderBrl * 100);
+  return Math.round(txAmount * 100) === cents || Math.round(txAmount) === cents;
+}
+
 /** Maps a FreePay status to ours; null keeps the order pending. */
 export function mapFreepayStatus(s: string): "paid" | "declined" | "refunded" | "canceled" | null {
   if (s === "PAID") return "paid";
@@ -54,7 +60,7 @@ export async function syncFreepayTransaction(txId: string) {
   if (!row) return;
   let changed: { id: string }[] | null = null;
   if (next === "paid") {
-    if (Math.round(Number(row.amount) * 100) !== Number(tx.amount)) { console.error(`FreePay amount mismatch for order ${row.id}`); return; }
+    if (!freepayAmountMatches(Number(row.amount), Number(tx.amount))) { console.error(`FreePay amount mismatch for order ${row.id}`); return; }
     ({ data: changed } = await supabaseAdmin.from("br_orders").update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", row.id).in("status", ["pending", "declined", "canceled"]).select("id"));
   } else if (next === "refunded") {
