@@ -73,7 +73,7 @@ function Recharge() {
     if (selectedPayment === "credit") return appendUtmsToUrl(pkg.paymentUrl);
     const q = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
     q.set("p", packageKeys[pkg.id - 1] ?? "9");
-    q.set("m", selectedPayment);
+    q.set("m", selectedPayment ?? "");
     return `/local?${q.toString()}`;
   };
 
