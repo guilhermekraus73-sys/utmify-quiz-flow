@@ -97,6 +97,8 @@ export type Database = {
           paid_at: string | null
           status: string
           updated_at: string
+          utmify_sent_at: string | null
+          utmify_sent_status: string | null
           utms: Json | null
           xpag_request_number: string | null
         }
@@ -116,6 +118,8 @@ export type Database = {
           paid_at?: string | null
           status?: string
           updated_at?: string
+          utmify_sent_at?: string | null
+          utmify_sent_status?: string | null
           utms?: Json | null
           xpag_request_number?: string | null
         }
@@ -134,6 +138,8 @@ export type Database = {
           paid_at?: string | null
           status?: string
           updated_at?: string
+          utmify_sent_at?: string | null
+          utmify_sent_status?: string | null
           utms?: Json | null
           xpag_request_number?: string | null
         }

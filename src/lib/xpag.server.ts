@@ -90,7 +90,7 @@ export async function verifyXpagSignature(raw: string, signature: string) {
   return d === 0;
 }
 
-/** Re-reads the charge at XPag and applies it to local_orders with guarded updates. */
+/** Re-reads the charge at XPag, applies guarded updates and reports the resulting state to Utmify. */
 export async function syncXpagOrder(requestNumber: string) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: row, error } = await supabaseAdmin.from("local_orders").select("id, amount, status, instructions").eq("xpag_request_number", requestNumber).maybeSingle();
@@ -103,6 +103,7 @@ export async function syncXpagOrder(requestNumber: string) {
   if (!current["checkout_url"] && fresh["checkout_url"]) {
     await supabaseAdmin.from("local_orders").update({ instructions: { ...current, checkout_url: fresh["checkout_url"] } }).eq("id", row.id);
   }
+  const { sendLocalOrderToUtmify } = await import("./utmify-local.server");
   if (next === "paid") {
     const paidAmount = Number(tx["amount"]);
     if (Number.isFinite(paidAmount) && paidAmount + 0.01 < Number(row.amount)) {
@@ -110,11 +111,14 @@ export async function syncXpagOrder(requestNumber: string) {
       return "pending";
     }
     await supabaseAdmin.from("local_orders").update({ status: "paid", paid_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", row.id).neq("status", "paid");
+    await sendLocalOrderToUtmify(row.id);
     return "paid";
   }
   if (next) {
     await supabaseAdmin.from("local_orders").update({ status: next, updated_at: new Date().toISOString() }).eq("id", row.id).eq("status", "pending");
+    await sendLocalOrderToUtmify(row.id);
     return next;
   }
+  await sendLocalOrderToUtmify(row.id);
   return row.status;
 }

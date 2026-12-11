@@ -50,6 +50,8 @@ export const createLocalPayment = createServerFn({ method: "POST" })
       const instructions = instructionsOf(r);
       const { error: upErr } = await supabaseAdmin.from("local_orders").update({ xpag_request_number: rn, instructions }).eq("id", order.id);
       if (upErr || !rn) throw new Error("Could not link XPag charge");
+      const { sendLocalOrderToUtmify } = await import("./utmify-local.server");
+      await sendLocalOrderToUtmify(order.id);
       return { ok: true as const, orderId: order.id, amount: price.minor, currency: price.currency, instructions };
     } catch (e) {
       const code = (e as { code?: string }).code;

@@ -36,6 +36,13 @@
       "when": 1796926899361,
       "tag": "0004_local_orders_xpag",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797017698739,
+      "tag": "0005_track_local_utmify_delivery",
+      "breakpoints": true
     }
   ]
 }

@@ -19,3 +19,4 @@
 - Keep the legacy root quiz in quiz.index.tsx under an Outlet-only quiz.tsx layout so /quiz and /quiz/br both render independently.
 - Método FF plans reuse br-recharge prices and open the own checkout /br/checkout/$pacote; no Kirvano. Isolate its theme under .metodo-page.
 - /local non-card methods pay through XPag (src/lib/xpag.server.ts, local-payment.functions.ts, /api/public/xpag-webhook); orders live in local_orders, priced on the server from USD package values, and are marked paid only after re-reading the charge at XPag. Why: webhook is HMAC-signed but the consult is the source of truth.
+- /local orders are reported to the international Utmify account from src/lib/utmify-local.server.ts on charge creation, webhook and polling; utmify_sent_status records accepted delivery so failed sends retry without blocking payment.
